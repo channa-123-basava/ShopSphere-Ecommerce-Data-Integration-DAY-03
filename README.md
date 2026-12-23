@@ -1,2 +1,2 @@
-# ShopSphere-Ecommerce-Data-Integration-DAY-03
+# ShopSphere-Ecommerce-Data-Integration
 E-Commerce Data Integration Challenge.
