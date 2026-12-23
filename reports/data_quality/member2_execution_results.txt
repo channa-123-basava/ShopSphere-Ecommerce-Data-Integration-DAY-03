@@ -6,6 +6,7 @@ customers          raw= 26 retained= 25 removed/merged= 1 variance=0
 products           raw= 12 retained= 12 removed/merged= 0 variance=0
 payments           raw= 70 retained= 69 removed/merged= 1 variance=0
 deliveries         raw= 69 retained= 69 removed/merged= 0 variance=0
+Order items: 70 | audited nullable fields: 15
 
 Unified orders: 70 | website=40 mobile=30
 APPROVED_CUSTOMER_ALIAS: 1

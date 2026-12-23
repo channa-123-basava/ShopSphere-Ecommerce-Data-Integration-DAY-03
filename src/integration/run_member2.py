@@ -11,6 +11,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ORDER = "order_id source_system source_order_id customer_id product_id order_date quantity unit_price order_amount order_status".split()
+ORDER_ITEM = "order_item_id order_id product_id quantity unit_price line_amount".split()
 CUSTOMER = "customer_id customer_name email mobile_number city registration_date".split()
 PRODUCT = "product_id product_name category brand unit_price stock_quantity".split()
 PAYMENT = "payment_id order_id order_reference_raw payment_date payment_method payment_amount payment_status".split()
@@ -201,7 +202,32 @@ def pipeline(root: Path):
         if not p["order_id"]: recon.append(dict(zip(RECON,["","","","","","true","","ORPHAN_PAYMENT:"+p["payment_id"]])))
     for d in deliveries:
         if not d["order_id"]: recon.append(dict(zip(RECON,["","","","","","","true","ORPHAN_DELIVERY:"+d["delivery_id"]])))
-    datasets=[("unified_orders",ORDER,orders),("cleaned_orders",ORDER,orders),("cleaned_customers",CUSTOMER,cust_clean),("cleaned_products",PRODUCT,products),("cleaned_payments",PAYMENT,payments),("cleaned_deliveries",DELIVERY,deliveries)]
+    # The supplied source contract is one item per order.
+    order_items=[dict(zip(ORDER_ITEM,[r["order_id"]+"-01",r["order_id"],r["product_id"],r["quantity"],r["unit_price"],r["order_amount"]])) for r in orders]
+    assert len({r["order_item_id"] for r in order_items})==len(orders)
+    assert all(r["order_id"] in orderids for r in order_items)
+    # Audit missing values at the relational-table grain, not the duplicated unified export.
+    null_audit=[]
+    issue_index=defaultdict(list)
+    for i in issues:
+        issue_index[(i["source_file"],i["business_key"])].append(i["issue_code"])
+    null_codes={"customer_id":["UNMATCHED_CUSTOMER"],"product_id":["UNMATCHED_PRODUCT"],"quantity":["INVALID_QUANTITY"],"unit_price":["INVALID_UNIT_PRICE"],"line_amount":["INVALID_UNIT_PRICE","INVALID_QUANTITY","ORDER_AMOUNT_OVERFLOW"],"order_id":["ORPHAN_ORDER_REFERENCE"],"email":["MISSING_OR_INVALID_EMAIL"],"city":["MISSING_OR_INVALID_CITY"],"mobile_number":["MISSING_OR_INVALID_MOBILE_NUMBER"],"registration_date":["MISSING_OR_INVALID_REGISTRATION_DATE"],"stock_quantity":["INVALID_STOCK_QUANTITY"],"payment_amount":["INVALID_PAYMENT_AMOUNT"],"payment_date":["INVALID_PAYMENT_DATE"],"dispatch_date":["INVALID_DISPATCH_DATE"],"delivery_date":["INVALID_DELIVERY_DATE","INVALID_DELIVERY_CHRONOLOGY"]}
+    orders_by_id={r["order_id"]:r for r in orders}
+    order_headers="order_id source_system source_order_id customer_id order_date order_status".split()
+    table_rows=[("Customers",CUSTOMER,cust_clean,"customer_id","customers.csv"),("Products",PRODUCT,products,"product_id","products.csv"),("Orders",order_headers,orders,"order_id",None),("Order_Items",ORDER_ITEM,order_items,"order_item_id",None),("Payments",PAYMENT,payments,"payment_id","payments.csv"),("Deliveries",DELIVERY,deliveries,"delivery_id","deliveries.csv")]
+    for table,fields,rows,key_field,src in table_rows:
+        for r in rows:
+            source_order=orders_by_id.get(r.get("order_id")) if table in ("Orders","Order_Items") else None
+            src_file=(source_order["source_system"]+"_orders.csv") if source_order else src
+            key=source_order["source_order_id"] if source_order else r[key_field]
+            for field in fields:
+                if r[field]!="": continue
+                causes=[c for c in issue_index[(src_file,key)] if c in null_codes.get(field,[])]
+                if table=="Products" and field=="unit_price":
+                    causes=[c for c in issue_index[(src_file,key)] if c=="INVALID_UNIT_PRICE"]
+                null_audit.append({"table":table,"record_id":r[key_field],"column":field,"source_file":src_file,"source_key":key,"issue_code":";".join(causes) or "OPTIONAL_SOURCE_FIELD_BLANK_REVIEW","load_value":"SQL NULL"})
+    write(reports/"member2_null_audit.csv",["table","record_id","column","source_file","source_key","issue_code","load_value"],null_audit)
+    datasets=[("cleaned_order_items",ORDER_ITEM,order_items),("unified_orders",ORDER,orders),("cleaned_orders",ORDER,orders),("cleaned_customers",CUSTOMER,cust_clean),("cleaned_products",PRODUCT,products),("cleaned_payments",PAYMENT,payments),("cleaned_deliveries",DELIVERY,deliveries)]
     for name,fields,rows in datasets: write(out/(name+".csv"),fields,rows)
     write(root/"data/quarantine/member2_source_issues.csv",ISSUE,issues)
     write(reports/"member2_order_mapping.csv",list(mapping[0]) if mapping else ["order_id","source_system","source_order_id","customer_reference_raw","customer_id","product_reference_raw","product_id","raw_status","raw_order_date"],mapping)
@@ -220,12 +246,13 @@ def pipeline(root: Path):
     assert all(hashlib.sha256((raw_path/name).read_bytes()).hexdigest()==digest for name,digest in hashes.items())
     print("\nSHOPSPHERE MEMBER 2 | DATA MAPPING & CLEANING")
     for x in counts: print(f"{x['source']:18} raw={x['input_rows']:3} retained={x['output_rows']:3} removed/merged={x['removed_or_merged_rows']:2} variance={x['difference']}")
+    print(f"Order items: {len(order_items)} | audited nullable fields: {len(null_audit)}")
     print(f"\nUnified orders: {len(orders)} | website={retained['website_orders']} mobile={retained['mobile_orders']}")
     for k,v in sorted(issue_counts.items()): print(f"{k}: {v}")
     print("\nORDER CHECKS (flags can overlap)")
     for k,v in sorted(rec_counts.items()): print(f"{k}: {v}")
     print("\nPASS: row count reconciliation, unique order IDs, valid non-null references, unchanged raw hashes.")
-    return {"orders":orders,"customers":cust_clean,"products":products,"payments":payments,"deliveries":deliveries,"issues":issues,"mapping":mapping,"recon":recon,"counts":counts}
+    return {"orders":orders,"order_items":order_items,"null_audit":null_audit,"customers":cust_clean,"products":products,"payments":payments,"deliveries":deliveries,"issues":issues,"mapping":mapping,"recon":recon,"counts":counts}
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

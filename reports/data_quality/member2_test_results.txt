@@ -17,6 +17,10 @@
 17 PASS | Invalid delivery chronology audited
 18 PASS | Negative failed payment amount not imputed
 19 PASS | Every source reconciles to retained plus removed/merged
-20 PASS | Two runs produce byte-identical outputs (no duplicate appends)
+20 PASS | 70 exported order items; unique deterministic item IDs
+21 PASS | Each order item matches original unified order and valid order FK
+22 PASS | Order-item CSV has exact SQL contract and identical values
+23 PASS | All 15 nullable cells explained by source audit
+24 PASS | Two runs produce byte-identical outputs (no duplicate appends)
 
-MEMBER 2 ACCEPTANCE TESTS: 20 PASS, 0 FAIL
+MEMBER 2 ACCEPTANCE TESTS: 24 PASS, 0 FAIL
