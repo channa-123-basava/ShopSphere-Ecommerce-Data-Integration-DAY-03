@@ -1,0 +1,85 @@
+table DimProduct
+	lineageTag: d2db09f0-c244-5577-a4d3-ac1535ea326f
+
+	column product_key
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: product_key
+		lineageTag: debbdb12-2703-52ea-9a1e-084d2f8c0bda
+
+	column product_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_id
+		lineageTag: c314ee3e-b153-57df-b762-f087606de9bd
+
+	column product_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_name
+		lineageTag: 4eab2ef7-69d6-54e0-a703-5b0a5f91ae32
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+		lineageTag: 681b4147-fb3b-589c-8499-4c06597db451
+
+	column brand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: brand
+		lineageTag: e7940a50-ebab-5dc7-8070-904a0b0a9bb2
+
+	column unit_price
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: unit_price
+		lineageTag: 5b0c1fb8-05a6-570f-ad22-8fb7b1f48b99
+
+	column stock_quantity
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: stock_quantity
+		lineageTag: 19017094-039f-5ab1-b4d0-8368a9bcdfe5
+
+	column stock_risk
+		dataType: string
+		summarizeBy: none
+		sourceColumn: stock_risk
+		lineageTag: 147e279d-57ce-5105-a617-0393f8d94f49
+
+	column is_low_stock
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_low_stock
+		lineageTag: 892478d9-dc71-5d81-a17a-e1f62b71d5b0
+
+	column is_known_product
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_known_product
+		lineageTag: 367035a7-24ad-5fee-bf9d-5b2f345b8a97
+
+	partition DimProduct = m
+		mode: import
+		source =
+			let
+			    Source = MySQL.Database(DbServer, DbName, [ReturnSingleDatabase=true]),
+			    ViewData = Source{[Schema=DbName, Item="vw_bi_dim_product"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {
+			        {"product_key", type text},
+			        {"product_id", type text},
+			        {"product_name", type text},
+			        {"category", type text},
+			        {"brand", type text},
+			        {"unit_price", Currency.Type},
+			        {"stock_quantity", Int64.Type},
+			        {"stock_risk", type text},
+			        {"is_low_stock", Int64.Type},
+			        {"is_known_product", Int64.Type}
+			    })
+			in
+			    Typed

@@ -1,0 +1,111 @@
+table DimDate
+	dataCategory: Time
+	lineageTag: cb79c22e-0e21-5822-8809-7e08745c874d
+
+	column date_key
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: date_key
+		lineageTag: b02076dc-a84f-53da-9448-5ab390a7fcdc
+
+	column full_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: full_date
+		lineageTag: f932f46c-241a-50c6-bbbd-e23329aec4a8
+
+	column day
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: day
+		lineageTag: 3ee28f07-97d3-50ed-9b06-ba27f602f195
+
+	column month
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: month
+		lineageTag: e2781e6d-86e4-57bc-832d-b33d517d3e25
+
+	column month_short
+		dataType: string
+		sortByColumn: month
+		summarizeBy: none
+		sourceColumn: month_short
+		lineageTag: f7731208-3ea1-5d44-946c-6bea7b30b9b0
+
+	column month_name
+		dataType: string
+		sortByColumn: month
+		summarizeBy: none
+		sourceColumn: month_name
+		lineageTag: bac5ab5d-95b8-5a51-9e30-88d2358ad9cf
+
+	column month_year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_year
+		lineageTag: eb2e50f0-2395-5741-af8a-404921fc8a8b
+
+	column month_year_label
+		dataType: string
+		sortByColumn: month_year
+		summarizeBy: none
+		sourceColumn: month_year_label
+		lineageTag: 335be7f4-6a52-585c-b71e-1c5a0bb0ec55
+
+	column quarter
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter
+		lineageTag: ee618f00-7423-5530-8bf8-e7e17811ac59
+
+	column quarter_year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: quarter_year
+		lineageTag: b9893e0e-0491-590e-b8fa-43e9947544d4
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+		lineageTag: 19eb1d7f-7b95-501c-9a23-c9f374664e3f
+
+	column day_of_week
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: day_of_week
+		lineageTag: ed323931-47f4-5faf-af41-53fa0d7b5bbd
+
+	column day_name
+		dataType: string
+		sortByColumn: day_of_week
+		summarizeBy: none
+		sourceColumn: day_name
+		lineageTag: 44384dab-fa53-512c-9083-30bd73d6a066
+
+	partition DimDate = m
+		mode: import
+		source =
+			let
+			    Source = MySQL.Database(DbServer, DbName, [ReturnSingleDatabase=true]),
+			    ViewData = Source{[Schema=DbName, Item="vw_bi_dim_date"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {
+			        {"date_key", Int64.Type},
+			        {"full_date", type date},
+			        {"day", Int64.Type},
+			        {"month", Int64.Type},
+			        {"month_short", type text},
+			        {"month_name", type text},
+			        {"month_year", type text},
+			        {"month_year_label", type text},
+			        {"quarter", Int64.Type},
+			        {"quarter_year", type text},
+			        {"year", Int64.Type},
+			        {"day_of_week", Int64.Type},
+			        {"day_name", type text}
+			    })
+			in
+			    Typed

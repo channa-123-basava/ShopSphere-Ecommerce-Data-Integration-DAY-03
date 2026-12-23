@@ -1,0 +1,4 @@
+source_system,source_label,channel_type,sort_order
+website,Website,Web Storefront,1
+mobile,Mobile App,Mobile Application,2
+unknown,Unknown,Unmatched Reference,3

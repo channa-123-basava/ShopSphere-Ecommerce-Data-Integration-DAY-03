@@ -1,0 +1,5 @@
+order_month,total_orders,website_orders,mobile_orders,gross_order_value_inr,active_order_value_inr,successful_paid_inr,refunded_inr,net_paid_revenue_inr
+2026-01,22,13,9,237251.00,207363.00,229156.00,0.00,229156.00
+2026-02,24,14,10,232349.00,135065.00,158358.00,0.00,158358.00
+2026-03,23,13,10,231253.00,164766.00,328750.00,2499.00,326251.00
+2026-04,1,0,1,5998.00,5998.00,5998.00,0.00,5998.00

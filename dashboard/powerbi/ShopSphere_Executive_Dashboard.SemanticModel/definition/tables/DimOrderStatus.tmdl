@@ -1,0 +1,43 @@
+table DimOrderStatus
+	lineageTag: 4221ad30-15ac-5cc5-a609-ac903c20e05c
+
+	column order_status
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: order_status
+		lineageTag: 7eb4a059-39d1-5922-a5ee-9d24d6f7e404
+
+	column status_label
+		dataType: string
+		sortByColumn: sort_order
+		summarizeBy: none
+		sourceColumn: status_label
+		lineageTag: 02b5d959-0250-5a2b-a3bd-cb6fcdb873b8
+
+	column status_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status_group
+		lineageTag: 2e9a1dca-f157-56ea-9962-7c60746b5d96
+
+	column sort_order
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sort_order
+		lineageTag: 95240f5e-0a7c-5369-a50b-d5acad61c98a
+
+	partition DimOrderStatus = m
+		mode: import
+		source =
+			let
+			    Source = MySQL.Database(DbServer, DbName, [ReturnSingleDatabase=true]),
+			    ViewData = Source{[Schema=DbName, Item="vw_bi_dim_order_status"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {
+			        {"order_status", type text},
+			        {"status_label", type text},
+			        {"status_group", type text},
+			        {"sort_order", Int64.Type}
+			    })
+			in
+			    Typed

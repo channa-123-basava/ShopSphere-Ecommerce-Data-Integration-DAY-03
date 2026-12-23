@@ -1,0 +1,6 @@
+payment_method,total_transactions,successful_count,failed_count,pending_count,refunded_count,successful_amount_inr,pending_amount_inr,refunded_amount_inr,success_rate_pct
+UPI,14,14,0,0,0,259268.00,0.00,0.00,100.00
+Net Banking,14,13,1,0,0,250969.00,0.00,0.00,92.86
+COD,13,12,0,1,0,78876.00,11997.00,0.00,92.31
+Card,14,14,0,0,0,68473.00,0.00,0.00,100.00
+Wallet,14,12,1,0,1,65975.00,0.00,2499.00,85.71

@@ -1,0 +1,9 @@
+order_status,total_orders,pct_of_orders,gross_order_value_inr,net_paid_revenue_inr
+cancelled,12,17.14,119578.00,219574.00
+delivered,11,15.71,53276.00,53276.00
+confirmed,10,14.29,97479.00,60783.00
+processing,10,14.29,66077.00,40079.00
+returned,9,12.86,74081.00,54689.00
+shipped,9,12.86,134581.00,129583.00
+placed,5,7.14,21989.00,21989.00
+pending,4,5.71,139790.00,139790.00

@@ -1,0 +1,43 @@
+table DimSource
+	lineageTag: 0c83851e-aa4c-51e4-b720-c1a972290d75
+
+	column source_system
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: source_system
+		lineageTag: 08c6cc21-540d-5848-bc7d-67c16e08fb02
+
+	column source_label
+		dataType: string
+		sortByColumn: sort_order
+		summarizeBy: none
+		sourceColumn: source_label
+		lineageTag: 4bf8ba1b-d2d1-52c1-9db2-4d801f200903
+
+	column channel_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: channel_type
+		lineageTag: 74ca39cc-de7d-55d3-aac5-1a7bfc752dea
+
+	column sort_order
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sort_order
+		lineageTag: 9fc53bb6-8339-5237-8012-4f27a4c33131
+
+	partition DimSource = m
+		mode: import
+		source =
+			let
+			    Source = MySQL.Database(DbServer, DbName, [ReturnSingleDatabase=true]),
+			    ViewData = Source{[Schema=DbName, Item="vw_bi_dim_source"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {
+			        {"source_system", type text},
+			        {"source_label", type text},
+			        {"channel_type", type text},
+			        {"sort_order", Int64.Type}
+			    })
+			in
+			    Typed

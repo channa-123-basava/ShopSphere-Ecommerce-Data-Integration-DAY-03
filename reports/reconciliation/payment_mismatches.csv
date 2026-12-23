@@ -1,0 +1,3 @@
+issue_id,order_id,source_system,issue_type,severity,order_status,payment_status,delivery_status,expected_amount,actual_payment_amount,difference_amount,detection_timestamp,recommended_action,payment_id,delivery_id,order_reference_raw,customer_id,order_date
+REC-004,MOB-MOB2008,mobile,PAYMENT_AMOUNT_MISMATCH,HIGH,confirmed,successful,delivered,2499.00,2299.00,200.00,2026-12-23 12:00:00,"Audit partial payment, promo discrepancy, or gateway settlement shortfall",PAY0046,DEL0046,MOB2008,C016,2026-01-29
+REC-005,WEB-WEB1008,website,PAYMENT_AMOUNT_MISMATCH,HIGH,confirmed,successful,delivered,11997.00,11497.00,500.00,2026-12-23 12:00:00,"Audit partial payment, promo discrepancy, or gateway settlement shortfall",PAY0008,DEL0008,WEB1008,C008,2026-01-21

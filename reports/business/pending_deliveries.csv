@@ -1,0 +1,4 @@
+delivery_id,order_id,order_reference_raw,source_system,order_status,courier_partner,dispatch_date,delivery_date,delivery_status
+DEL0045,MOB-MOB2007,MOB2007,mobile,pending,Delhivery,2026-01-27,2026-01-29,in_transit
+DEL0048,MOB-MOB2010,MOB2010,mobile,shipped,BlueDart,2026-02-05,2026-02-07,dispatched
+DEL0029,WEB-WEB1030,WEB1030,website,processing,Delhivery,2026-03-07,2026-03-09,pending

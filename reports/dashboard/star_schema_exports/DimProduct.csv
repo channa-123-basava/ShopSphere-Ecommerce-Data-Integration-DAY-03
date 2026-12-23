@@ -1,0 +1,14 @@
+product_key,product_id,product_name,category,brand,unit_price,stock_quantity,stock_risk,is_low_stock,is_known_product
+PROD101,PROD101,Nova X Smartphone,Electronics,NovaTech,24999.00,6,Watch - Moderate Stock,0,1
+PROD102,PROD102,WorkPro Laptop,Electronics,WorkPro,58999.00,4,High Risk - Low Stock (<=5),1,1
+PROD103,PROD103,Pulse Wireless Headphones,Electronics,Pulse,2999.00,9,Watch - Moderate Stock,0,1
+PROD104,PROD104,FitTrack Smartwatch,Wearables,FitTrack,4999.00,32,Healthy Stock,0,1
+PROD105,PROD105,Ergo Office Chair,Home & Office,ComfortCo,8999.00,7,Watch - Moderate Stock,0,1
+PROD106,PROD106,MixMate Blender,Home Appliances,MixMate,2499.00,18,Healthy Stock,0,1
+PROD107,PROD107,Runner Sports Shoes,Fashion,Stride,3499.00,5,High Risk - Low Stock (<=5),1,1
+PROD108,PROD108,Everyday Cotton T-Shirt,Fashion,ThreadLine,799.00,45,Healthy Stock,0,1
+PROD109,PROD109,Data Structures Handbook,Books,LearnWell,699.00,60,Healthy Stock,0,1
+PROD110,PROD110,Urban Travel Backpack,Accessories,TrailGo,1799.00,12,Watch - Moderate Stock,0,1
+PROD111,PROD111,ViewPlus Monitor,Electronics,ViewPlus,12999.00,3,High Risk - Low Stock (<=5),1,1
+PROD112,PROD112,Mechanical Keyboard,Electronics,KeyWorks,3999.00,,Critical - Unknown Stock,1,1
+UNKNOWN,,Unmapped Product,Unmapped Product,Unknown,,,Unmapped Reference,0,0

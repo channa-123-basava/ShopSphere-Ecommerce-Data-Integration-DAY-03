@@ -1,0 +1,5 @@
+product_id,product_name,category,brand,stock_quantity,stock_risk,total_units_sold,total_sales_inr
+PROD112,Mechanical Keyboard,Electronics,KeyWorks,,CRITICAL_UNKNOWN_STOCK,28,111972.00
+PROD111,ViewPlus Monitor,Electronics,ViewPlus,3,HIGH_LOW_STOCK,4,51996.00
+PROD102,WorkPro Laptop,Electronics,WorkPro,4,HIGH_LOW_STOCK,1,58999.00
+PROD107,Runner Sports Shoes,Fashion,Stride,5,HIGH_LOW_STOCK,6,20994.00

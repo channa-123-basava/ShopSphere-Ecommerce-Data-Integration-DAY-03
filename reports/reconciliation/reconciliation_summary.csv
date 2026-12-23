@@ -1,0 +1,14 @@
+metric_or_issue_type,category,severity,issue_instance_count,distinct_affected_orders,total_actual_payment_inr,total_abs_difference_inr,output_csv,notes
+TOTAL_ISSUE_INSTANCES,overall_rollup,INFO,30,17,,,reconciliation_details.csv,Sum of all 6 scenario flags (orders can appear in multiple scenarios; do not sum as unique orders)
+DISTINCT_AFFECTED_ORDERS,overall_rollup,INFO,30,17,,,reconciliation_details.csv,Unique Orders.order_id impacted across all order-level scenarios (+ 1 orphan payment)
+ORDER_WITHOUT_PAYMENT,reconciliation_scenario,HIGH,2,2,0.00,7395.00,missing_payments.csv,Verify payment gateway logs or initiate follow-up payment collection
+PAYMENT_WITHOUT_ORDER,reconciliation_scenario,CRITICAL,1,0,1299.00,1299.00,orphan_payments.csv,Investigate orphan payment reference and link valid order or initiate refund
+PAYMENT_AMOUNT_MISMATCH,reconciliation_scenario,HIGH,2,2,13796.00,700.00,payment_mismatches.csv,"Audit partial payment, promo discrepancy, or gateway settlement shortfall"
+CANCELLED_WITH_SUCCESSFUL_PAYMENT,reconciliation_scenario,CRITICAL,12,12,219574.00,0.00,cancelled_successful_payments.csv,Trigger customer refund workflow and verify cancellation settlement status
+PAID_WITHOUT_DELIVERY,reconciliation_scenario,HIGH,1,1,7998.00,0.00,paid_without_delivery.csv,Escalate fulfillment team to create shipment/tracking or verify delivery sync
+CANCELLED_ORDER_MARKED_DELIVERED,reconciliation_scenario,CRITICAL,12,12,219574.00,0.00,cancelled_delivered.csv,Audit courier proof of delivery vs cancellation timestamp; initiate reverse pickup or status correction
+PAYMENT_COVERAGE::NO_PAYMENT_RECORD,payment_status_distinction,INFO,2,2,,,missing_payments.csv,"Distinguishes orders with no payment row from failed, pending, refunded, and successful payments"
+PAYMENT_COVERAGE::failed,payment_status_distinction,INFO,2,2,,,,"Distinguishes orders with no payment row from failed, pending, refunded, and successful payments"
+PAYMENT_COVERAGE::pending,payment_status_distinction,INFO,1,1,,,,"Distinguishes orders with no payment row from failed, pending, refunded, and successful payments"
+PAYMENT_COVERAGE::refunded,payment_status_distinction,INFO,1,1,,,,"Distinguishes orders with no payment row from failed, pending, refunded, and successful payments"
+PAYMENT_COVERAGE::successful,payment_status_distinction,INFO,64,64,,,,"Distinguishes orders with no payment row from failed, pending, refunded, and successful payments"

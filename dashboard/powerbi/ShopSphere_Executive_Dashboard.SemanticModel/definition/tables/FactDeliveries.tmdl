@@ -1,0 +1,121 @@
+table FactDeliveries
+	lineageTag: 20bdf5c0-114b-56d2-9bb7-5886754319bf
+
+	column delivery_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_id
+		lineageTag: e39f8e13-0783-56da-acc8-8f0c23426541
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+		lineageTag: bb8a8aea-cf75-53fd-902a-5abf84f588ac
+
+	column order_reference_raw
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_reference_raw
+		lineageTag: 94682be0-3b74-56fb-ad1c-9bb62eec338f
+
+	column source_system
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_system
+		lineageTag: 7953c0ab-703d-5643-889e-37448ce6d4cd
+
+	column customer_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_key
+		lineageTag: a69fcc24-cb09-5886-8746-17aac10fbeb6
+
+	column order_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_status
+		lineageTag: 0242b968-49b3-5626-9f84-c87733102dec
+
+	column order_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: order_date
+		lineageTag: a76fb88b-120e-54f5-ba17-719d1d818fb6
+
+	column order_date_key
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: order_date_key
+		lineageTag: b96f2674-c7cc-5f1d-8217-2050aba4e75d
+
+	column courier_partner
+		dataType: string
+		summarizeBy: none
+		sourceColumn: courier_partner
+		lineageTag: 41180c57-aae2-546b-a8a6-5551dad980d1
+
+	column dispatch_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: dispatch_date
+		lineageTag: 6cab77bc-1ade-5576-b933-61e1e37cffc6
+
+	column delivery_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: delivery_date
+		lineageTag: bd808456-c1d0-56dd-93c2-185b2526d282
+
+	column delivery_date_key
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: delivery_date_key
+		lineageTag: 35721273-01ee-5f6d-acc8-26973a70d927
+
+	column delivery_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_status
+		lineageTag: 6450b6bc-d595-5849-a63e-3d4dca965bf3
+
+	column is_orphan_delivery
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_orphan_delivery
+		lineageTag: 80ec4123-b836-5554-a9a1-474ab18faad4
+
+	column is_chronology_invalid
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_chronology_invalid
+		lineageTag: bac74e84-c543-5721-93a1-2d8d82a3ccf6
+
+	partition FactDeliveries = m
+		mode: import
+		source =
+			let
+			    Source = MySQL.Database(DbServer, DbName, [ReturnSingleDatabase=true]),
+			    ViewData = Source{[Schema=DbName, Item="vw_bi_fact_deliveries"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {
+			        {"delivery_id", type text},
+			        {"order_id", type text},
+			        {"order_reference_raw", type text},
+			        {"source_system", type text},
+			        {"customer_key", type text},
+			        {"order_status", type text},
+			        {"order_date", type date},
+			        {"order_date_key", Int64.Type},
+			        {"courier_partner", type text},
+			        {"dispatch_date", type date},
+			        {"delivery_date", type date},
+			        {"delivery_date_key", Int64.Type},
+			        {"delivery_status", type text},
+			        {"is_orphan_delivery", Int64.Type},
+			        {"is_chronology_invalid", Int64.Type}
+			    })
+			in
+			    Typed

@@ -1,0 +1,3 @@
+issue_id,order_id,source_system,issue_type,severity,order_status,payment_status,delivery_status,expected_amount,actual_payment_amount,difference_amount,detection_timestamp,recommended_action,payment_id,delivery_id,order_reference_raw,customer_id,order_date
+REC-001,MOB-MOB2006,mobile,ORDER_WITHOUT_PAYMENT,HIGH,returned,NO_PAYMENT_RECORD,NO_DELIVERY_RECORD,2397.00,0.00,2397.00,2026-12-23 12:00:00,Verify payment gateway logs or initiate follow-up payment collection,,,MOB2006,C014,2026-01-23
+REC-002,WEB-WEB1010,website,ORDER_WITHOUT_PAYMENT,HIGH,shipped,NO_PAYMENT_RECORD,delivered,4998.00,0.00,4998.00,2026-12-23 12:00:00,Verify payment gateway logs or initiate follow-up payment collection,,DEL0010,WEB1010,C010,2026-01-25

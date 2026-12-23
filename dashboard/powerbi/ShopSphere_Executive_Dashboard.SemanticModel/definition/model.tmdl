@@ -1,0 +1,21 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table DimDate
+ref table DimCustomer
+ref table DimProduct
+ref table DimSource
+ref table DimOrderStatus
+ref table FactOrders
+ref table FactOrderItems
+ref table FactPayments
+ref table FactDeliveries
+ref table FactReconciliation
+ref table _Measures
+
+ref cultureInfo en-IN

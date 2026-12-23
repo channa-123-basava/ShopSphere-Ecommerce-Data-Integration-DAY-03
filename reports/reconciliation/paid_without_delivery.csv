@@ -1,0 +1,2 @@
+issue_id,order_id,source_system,issue_type,severity,order_status,payment_status,delivery_status,expected_amount,actual_payment_amount,difference_amount,detection_timestamp,recommended_action,payment_id,delivery_id,order_reference_raw,customer_id,order_date
+REC-018,WEB-WEB1016,website,PAID_WITHOUT_DELIVERY,HIGH,delivered,successful,NO_DELIVERY_RECORD,7998.00,7998.00,0.00,2026-12-23 12:00:00,Escalate fulfillment team to create shipment/tracking or verify delivery sync,PAY0015,,WEB1016,C016,2026-02-06

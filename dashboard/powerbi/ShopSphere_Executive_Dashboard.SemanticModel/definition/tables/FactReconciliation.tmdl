@@ -1,0 +1,151 @@
+table FactReconciliation
+	lineageTag: 7227e0c3-617d-5367-a546-cf79cae15a63
+
+	column issue_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: issue_id
+		lineageTag: 0305e5c6-e585-503b-8939-a611752f3068
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+		lineageTag: 37b41934-5eda-5f67-8ded-66419ff33bd2
+
+	column order_reference_raw
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_reference_raw
+		lineageTag: f99fbc4a-d3bc-5ab6-8cd5-af57b099d362
+
+	column source_system
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_system
+		lineageTag: 5148eb29-90c5-5998-8214-b5ba21239a1d
+
+	column customer_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_key
+		lineageTag: 6623943f-1616-537d-a981-d910f99ab645
+
+	column order_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: order_date
+		lineageTag: 43352477-8b1a-5aea-b89b-e38340dcf8fa
+
+	column order_date_key
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: order_date_key
+		lineageTag: 9f162396-7d45-58d8-bd4b-b456e8fe8996
+
+	column issue_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: issue_type
+		lineageTag: ef9d9aa1-eb57-57d2-bcee-efaffcfd263c
+
+	column severity
+		dataType: string
+		summarizeBy: none
+		sourceColumn: severity
+		lineageTag: e024bc12-f347-54bf-8aa3-0298a7db2999
+
+	column order_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_status
+		lineageTag: c3456c5f-495e-509f-8dbf-e1e4077b5509
+
+	column payment_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_status
+		lineageTag: f42d7c74-f06c-51f0-abf6-b8a49f5b553c
+
+	column delivery_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_status
+		lineageTag: 3b977c89-1ab7-52e2-920a-f456103ad85c
+
+	column expected_amount
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: expected_amount
+		lineageTag: 22227b53-028d-5c48-a75a-c8da279d61f1
+
+	column actual_payment_amount
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: actual_payment_amount
+		lineageTag: 024f125b-fab3-504e-a935-7fce448366aa
+
+	column difference_amount
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: difference_amount
+		lineageTag: 60301373-002a-5a98-bef4-2493b3601b1a
+
+	column abs_difference_amount
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: abs_difference_amount
+		lineageTag: ac33a726-32d8-5b78-885b-9e20efad400b
+
+	column payment_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_id
+		lineageTag: 25f7603d-7c0c-5ebd-bdea-f6965e55bf08
+
+	column delivery_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_id
+		lineageTag: a637aae4-bb43-5d40-98b9-fd52b8af5554
+
+	column recommended_action
+		dataType: string
+		summarizeBy: none
+		sourceColumn: recommended_action
+		lineageTag: d140534f-a1b4-5616-a0c8-a8a3f68b4eb1
+
+	partition FactReconciliation = m
+		mode: import
+		source =
+			let
+			    Source = MySQL.Database(DbServer, DbName, [ReturnSingleDatabase=true]),
+			    ViewData = Source{[Schema=DbName, Item="vw_bi_fact_reconciliation"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {
+			        {"issue_id", type text},
+			        {"order_id", type text},
+			        {"order_reference_raw", type text},
+			        {"source_system", type text},
+			        {"customer_key", type text},
+			        {"order_date", type date},
+			        {"order_date_key", Int64.Type},
+			        {"issue_type", type text},
+			        {"severity", type text},
+			        {"order_status", type text},
+			        {"payment_status", type text},
+			        {"delivery_status", type text},
+			        {"expected_amount", Currency.Type},
+			        {"actual_payment_amount", Currency.Type},
+			        {"difference_amount", Currency.Type},
+			        {"abs_difference_amount", Currency.Type},
+			        {"payment_id", type text},
+			        {"delivery_id", type text},
+			        {"recommended_action", type text}
+			    })
+			in
+			    Typed

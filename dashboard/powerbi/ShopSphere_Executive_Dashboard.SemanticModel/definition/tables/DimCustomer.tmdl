@@ -1,0 +1,72 @@
+table DimCustomer
+	lineageTag: 3c676ddd-7bcd-594e-a6b2-c105596a4438
+
+	column customer_key
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: customer_key
+		lineageTag: fea1d5d4-1374-5e36-9c34-4ad9571e5f65
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+		lineageTag: d2df6825-7cc9-5221-9286-d1c83f26e9c6
+
+	column customer_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_name
+		lineageTag: e43a2f9b-d090-552d-b243-ebe75196b00c
+
+	column city
+		dataType: string
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+		lineageTag: 974940ba-352d-52da-b859-d940d97ef2ab
+
+	column registration_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: registration_date
+		lineageTag: 65aaff8f-9ca5-51cc-9b1a-831bc8e939db
+
+	column lifetime_orders
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: lifetime_orders
+		lineageTag: 2e726a42-27e3-5bf5-bd6b-86d6b3e8df8e
+
+	column customer_segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_segment
+		lineageTag: c420211f-1885-572b-b1d1-9275025137af
+
+	column is_known_customer
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_known_customer
+		lineageTag: b2fa2ccd-0a42-5d69-aa36-9fc332e8fbcd
+
+	partition DimCustomer = m
+		mode: import
+		source =
+			let
+			    Source = MySQL.Database(DbServer, DbName, [ReturnSingleDatabase=true]),
+			    ViewData = Source{[Schema=DbName, Item="vw_bi_dim_customer"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {
+			        {"customer_key", type text},
+			        {"customer_id", type text},
+			        {"customer_name", type text},
+			        {"city", type text},
+			        {"registration_date", type date},
+			        {"lifetime_orders", Int64.Type},
+			        {"customer_segment", type text},
+			        {"is_known_customer", Int64.Type}
+			    })
+			in
+			    Typed

@@ -1,0 +1,114 @@
+table FactPayments
+	lineageTag: 6144cba3-50f0-5ff3-b3d8-175579f499d5
+
+	column payment_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_id
+		lineageTag: 20f7b473-1958-5929-86d9-0ee99e6dcab9
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+		lineageTag: 7de83a93-86ac-5be4-9195-3c3ffe0a4c73
+
+	column order_reference_raw
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_reference_raw
+		lineageTag: 639fdc12-494c-5f93-a908-90bd1a9ab7d5
+
+	column source_system
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_system
+		lineageTag: e3087d2d-7aa7-5c4b-a41f-89907bc3da13
+
+	column customer_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_key
+		lineageTag: 27c19c75-ab0a-57cd-a0bb-5d759417a801
+
+	column order_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_status
+		lineageTag: 4fbf2cd2-c1d7-5dd2-b807-552d4ddc9751
+
+	column order_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: order_date
+		lineageTag: f87eb37d-1067-57dd-9dcc-28ddf3cdb72b
+
+	column order_date_key
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: order_date_key
+		lineageTag: 5d0d663c-3a78-5987-805a-5f540032730c
+
+	column payment_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: payment_date
+		lineageTag: d8c1b9be-d8e9-50e6-9f45-ed860eaf7cd6
+
+	column payment_date_key
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: payment_date_key
+		lineageTag: 8b5a345e-f627-5d4d-8976-c5cd5aa84377
+
+	column payment_method
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_method
+		lineageTag: 3dc0e7ab-51b9-5f83-84bb-0f327d506d28
+
+	column payment_amount
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: payment_amount
+		lineageTag: f8461d24-40f5-5164-977d-629f6a6b167e
+
+	column payment_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_status
+		lineageTag: b6f8af34-2a1b-51aa-ad2c-c28e3dc2d498
+
+	column is_orphan_payment
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: is_orphan_payment
+		lineageTag: 59b951cb-97b9-5bc3-8baa-c76a47a64b93
+
+	partition FactPayments = m
+		mode: import
+		source =
+			let
+			    Source = MySQL.Database(DbServer, DbName, [ReturnSingleDatabase=true]),
+			    ViewData = Source{[Schema=DbName, Item="vw_bi_fact_payments"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {
+			        {"payment_id", type text},
+			        {"order_id", type text},
+			        {"order_reference_raw", type text},
+			        {"source_system", type text},
+			        {"customer_key", type text},
+			        {"order_status", type text},
+			        {"order_date", type date},
+			        {"order_date_key", Int64.Type},
+			        {"payment_date", type date},
+			        {"payment_date_key", Int64.Type},
+			        {"payment_method", type text},
+			        {"payment_amount", Currency.Type},
+			        {"payment_status", type text},
+			        {"is_orphan_payment", Int64.Type}
+			    })
+			in
+			    Typed

@@ -1,0 +1,27 @@
+customer_key,customer_id,customer_name,city,registration_date,lifetime_orders,customer_segment,is_known_customer
+C001,C001,Aarav Sharma,Bengaluru,2024-01-14,2,Repeat Customer,1
+C002,C002,Diya Reddy,Hyderabad,2024-01-27,3,Repeat Customer,1
+C003,C003,Ishaan Patel,Chennai,2024-02-09,4,Repeat Customer,1
+C004,C004,Meera Iyer,Mumbai,2024-02-22,3,Repeat Customer,1
+C005,C005,Kabir Khan,Pune,2024-03-06,3,Repeat Customer,1
+C006,C006,Anaya Nair,Delhi,2024-03-19,3,Repeat Customer,1
+C007,C007,Rohan Rao,Bengaluru,2024-04-01,3,Repeat Customer,1
+C008,C008,Sana Das,Hyderabad,2024-04-14,3,Repeat Customer,1
+C009,C009,Vihaan Gupta,Chennai,2024-04-27,4,Repeat Customer,1
+C010,C010,Ira Singh,Hyderabad,2024-05-10,4,Repeat Customer,1
+C011,C011,Arjun Menon,Mysuru,2024-05-23,3,Repeat Customer,1
+C012,C012,Kavya Kapoor,Kochi,2024-06-05,4,Repeat Customer,1
+C013,C013,Reyansh Joshi,Jaipur,2024-06-18,4,Repeat Customer,1
+C014,C014,Myra Verma,Kolkata,2024-07-01,3,Repeat Customer,1
+C015,C015,Aditya Naidu,Visakhapatnam,2024-07-14,3,Repeat Customer,1
+C016,C016,Aadhya Bose,Bengaluru,2024-07-27,2,Repeat Customer,1
+C017,C017,Dev Mehta,Hyderabad,2024-08-09,2,Repeat Customer,1
+C018,C018,Tara Pillai,Chennai,2024-08-22,2,Repeat Customer,1
+C019,C019,Neil Jain,Mumbai,2024-09-04,1,One-Time Customer,1
+C020,C020,Kiara Shetty,Unknown,2024-09-17,2,Repeat Customer,1
+C021,C021,Rahul Mishra,Delhi,2024-09-30,2,Repeat Customer,1
+C022,C022,Nisha Kulkarni,Bengaluru,2024-10-13,2,Repeat Customer,1
+C023,C023,Kunal Saxena,Hyderabad,2024-10-26,2,Repeat Customer,1
+C024,C024,Pooja Chopra,Chennai,2024-11-08,2,Repeat Customer,1
+C025,C025,Varun Bhat,Hyderabad,2024-11-21,2,Repeat Customer,1
+UNKNOWN,,Unmatched Customer,Unknown,,0,Unmatched Reference,0
