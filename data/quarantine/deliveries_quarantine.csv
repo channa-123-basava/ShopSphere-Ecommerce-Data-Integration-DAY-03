@@ -1,0 +1,3 @@
+source_file,source_row,business_key,rejection_reason,rejection_type,action_taken,raw_record
+deliveries.csv,57,DEL0056,INVALID_DELIVERY_CHRONOLOGY,FIELD_NULLIFIED,retained_null_delivery_date,"{""courier_partner"": ""BlueDart"", ""delivery_date"": ""28/02/2026"", ""delivery_id"": ""DEL0056"", ""delivery_status"": ""Delivered"", ""dispatch_date"": ""2026-03-01"", ""order_reference"": ""MOB2018""}"
+deliveries.csv,70,DEL9999,ORPHAN_ORDER_REFERENCE,FIELD_NULLIFIED,retained_null_order_id_for_reconciliation,"{""courier_partner"": ""DTDC"", ""delivery_date"": ""2026-04-19"", ""delivery_id"": ""DEL9999"", ""delivery_status"": ""Delivered"", ""dispatch_date"": ""2026-04-16"", ""order_reference"": ""MOB2999""}"
