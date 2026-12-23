@@ -1,0 +1,4 @@
+Source,Key,ID,Classification,Occurrences,CSV_rows
+website_orders,website_order_id,WEB1005,Exact repeat,2,"6, 42"
+mobile_orders,mobile_order_id,MOB2005,Exact repeat,2,"6, 32"
+payments,payment_id,PAY0005,Exact repeat,2,"6, 71"

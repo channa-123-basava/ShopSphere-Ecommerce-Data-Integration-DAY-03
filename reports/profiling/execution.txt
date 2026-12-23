@@ -1,0 +1,29 @@
+        Source  Rows  Columns  Blanks     Business_key  Unique_IDs  Extra_IDs  Exact_repeats
+website_orders    41        7       0 website_order_id          40          1              1
+ mobile_orders    31        7       0  mobile_order_id          30          1              1
+     customers    26        6       2      customer_id          26          0              0
+      products    12        6       0       product_id          12          0              0
+      payments    70        6       0       payment_id          69          1              1
+    deliveries    69        6       0      delivery_id          69          0              0
+                                            Relationship  Distinct_gaps       References
+                              Website customer to master              1             C999
+                            Website product to crosswalk              1          PROD999
+                                Mobile item to crosswalk              1          ITEM999
+Mobile customer to unique canonical ID (order IDs shown)              1          MOB2011
+                          Payment reference to raw order              1          WEB9999
+                         Delivery reference to raw order              1          MOB2999
+                                    Raw order to payment              2 MOB2006, WEB1010
+                                   Raw order to delivery              2 MOB2006, WEB1016
+        Source  CSV_row      ID            Field                  Finding
+website_orders       42 WEB1005 website_order_id Exact repeat after first
+website_orders       23 WEB1022       unit_price        Non-numeric value
+ mobile_orders       32 MOB2005  mobile_order_id Exact repeat after first
+ mobile_orders       20 MOB2019    selling_price           Negative value
+     customers       13    C012            email                    Blank
+     customers       21    C020             city                    Blank
+      products       13 PROD112   stock_quantity        Non-numeric value
+      payments       71 PAY0005       payment_id Exact repeat after first
+      payments       54 PAY0053   payment_amount           Negative value
+PASS - verified 10 files. Reports written to reports/profiling
+PASS - 10 source profile regression checks
+PASS - both CSV reports and conflict detection
