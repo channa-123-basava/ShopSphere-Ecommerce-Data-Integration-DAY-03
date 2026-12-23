@@ -1,0 +1,6 @@
+dataset_name,duplicate_type,key_column,key_value,occurrence_count,affected_csv_rows,is_conflicting,recommended_action
+website_orders,EXACT_ROW_DUPLICATE,website_order_id,WEB1005,2,6|42,False,Deduplicate exact duplicate row in downstream cleaning
+mobile_orders,EXACT_ROW_DUPLICATE,mobile_order_id,MOB2005,2,6|32,False,Deduplicate exact duplicate row in downstream cleaning
+payments,EXACT_ROW_DUPLICATE,payment_id,PAY0005,2,6|71,False,Deduplicate exact duplicate row in downstream cleaning
+customers,SHARED_NORMALIZED_MOBILE_ALIAS,mobile_number(last10),"9876510003 (C003,C026)",2,4|27,True,Resolve via approved customer_identity_crosswalk.csv (C026 -> C003)
+customers,SHARED_CUSTOMER_NAME,customer_name,"ishaan patel (C003,C026)",2,4|27,True,Never merge by name alone; use crosswalk + verified mobile

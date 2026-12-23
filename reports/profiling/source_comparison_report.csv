@@ -1,0 +1,13 @@
+dimension,website_orders_value,mobile_orders_value,integration_note
+record_count_raw,41,31,Website has 41 raw rows (40 unique); Mobile has 31 raw rows (30 unique)
+order_identifier_column,website_order_id (WEB1001..WEB1040),mobile_order_id (MOB2001..MOB2030),Map to canonical order_id = WEB-<id> / MOB-<id> + source_system
+customer_key_column,customer_id (direct ID + C026 alias),"customer_mobile (plain, hyphenated, +91 prefixed)",Website uses customer_identity_crosswalk.csv; Mobile requires last-10-digit unique match
+product_key_column,product_id (PROD101..PROD112),item_code (ITEM501..ITEM512),Mobile item_code maps via product_id_crosswalk.csv to PRODxxx
+date_column_and_formats,"order_date (DD/MM/YYYY, DD-Mon-YYYY, DD-MM-YYYY, YYYY-MM-DD)","purchase_date (DD/MM/YYYY, DD-Mon-YYYY, DD-MM-YYYY, YYYY-MM-DD)",Day-first parsing required for slash/dash numeric dates -> ISO YYYY-MM-DD
+quantity_column,quantity (int 1..3),item_quantity (int 1..4),Rename both to canonical quantity
+price_column_and_anomalies,unit_price (contains N/A on WEB1022),selling_price (contains -50.00 on MOB2019),Rename to unit_price; reject N/A and negative prices -> NULL + quarantine
+status_column_and_variants,order_status (CANCELLED|Cancelled|Confirmed|DELIVERED|Delivered|PROCESSING|Returned|Shipped|cancelled|placed),status (Cancelled|Delivered|IN TRANSIT|Pending|Processing|confirmed|returned),"Normalize case + map 'IN TRANSIT'->shipped, 'Canceled'->cancelled"
+unmatched_customer_references,C999,9999999999,"Flag unmatched customers (C999, 9999999999); never guess or fuzzy merge"
+unmatched_product_references,PROD999,ITEM999,"Flag unmatched products (PROD999, ITEM999); never invent products"
+cross_dataset_payment_coverage,missing_payment=WEB1010,missing_payment=MOB2006,Orphan payment order_references=WEB9999
+cross_dataset_delivery_coverage,missing_delivery=WEB1016,missing_delivery=MOB2006,Orphan delivery order_references=MOB2999
