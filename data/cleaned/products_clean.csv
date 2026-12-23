@@ -1,0 +1,13 @@
+product_id,product_name,category,brand,unit_price,stock_quantity
+PROD101,Nova X Smartphone,Electronics,NovaTech,24999.00,6
+PROD102,WorkPro Laptop,Electronics,WorkPro,58999.00,4
+PROD103,Pulse Wireless Headphones,Electronics,Pulse,2999.00,9
+PROD104,FitTrack Smartwatch,Wearables,FitTrack,4999.00,32
+PROD105,Ergo Office Chair,Home & Office,ComfortCo,8999.00,7
+PROD106,MixMate Blender,Home Appliances,MixMate,2499.00,18
+PROD107,Runner Sports Shoes,Fashion,Stride,3499.00,5
+PROD108,Everyday Cotton T-Shirt,Fashion,ThreadLine,799.00,45
+PROD109,Data Structures Handbook,Books,LearnWell,699.00,60
+PROD110,Urban Travel Backpack,Accessories,TrailGo,1799.00,12
+PROD111,ViewPlus Monitor,Electronics,ViewPlus,12999.00,3
+PROD112,Mechanical Keyboard,Electronics,KeyWorks,3999.00,

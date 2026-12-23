@@ -1,0 +1,26 @@
+customer_id,customer_name,email,mobile_number,city,registration_date
+C001,Aarav Sharma,aarav.sharma@example.com,9876510001,Bengaluru,2024-01-14
+C002,Diya Reddy,diya.reddy@example.com,9876510002,Hyderabad,2024-01-27
+C003,Ishaan Patel,ishaan.patel@example.com,9876510003,Chennai,2024-02-09
+C004,Meera Iyer,meera.iyer@example.com,9876510004,Mumbai,2024-02-22
+C005,Kabir Khan,kabir.khan@example.com,9876510005,Pune,2024-03-06
+C006,Anaya Nair,anaya.nair@example.com,9876510006,Delhi,2024-03-19
+C007,Rohan Rao,rohan.rao@example.com,9876510007,Bengaluru,2024-04-01
+C008,Sana Das,sana.das@example.com,9876510008,Hyderabad,2024-04-14
+C009,Vihaan Gupta,vihaan.gupta@example.com,9876510009,Chennai,2024-04-27
+C010,Ira Singh,ira.singh@example.com,9876510010,Hyderabad,2024-05-10
+C011,Arjun Menon,arjun.menon@example.com,9876510011,Mysuru,2024-05-23
+C012,Kavya Kapoor,,9876510012,Kochi,2024-06-05
+C013,Reyansh Joshi,reyansh.joshi@example.com,9876510013,Jaipur,2024-06-18
+C014,Myra Verma,myra.verma@example.com,9876510014,Kolkata,2024-07-01
+C015,Aditya Naidu,aditya.naidu@example.com,9876510015,Visakhapatnam,2024-07-14
+C016,Aadhya Bose,aadhya.bose@example.com,9876510016,Bengaluru,2024-07-27
+C017,Dev Mehta,dev.mehta@example.com,9876510017,Hyderabad,2024-08-09
+C018,Tara Pillai,tara.pillai@example.com,9876510018,Chennai,2024-08-22
+C019,Neil Jain,neil.jain@example.com,9876510019,Mumbai,2024-09-04
+C020,Kiara Shetty,kiara.shetty@example.com,9876510020,,2024-09-17
+C021,Rahul Mishra,rahul.mishra@example.com,9876510021,Delhi,2024-09-30
+C022,Nisha Kulkarni,nisha.kulkarni@example.com,9876510022,Bengaluru,2024-10-13
+C023,Kunal Saxena,kunal.saxena@example.com,9876510023,Hyderabad,2024-10-26
+C024,Pooja Chopra,pooja.chopra@example.com,9876510024,Chennai,2024-11-08
+C025,Varun Bhat,varun.bhat@example.com,9876510025,Hyderabad,2024-11-21
