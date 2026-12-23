@@ -15,5 +15,27 @@ I initially ran the scripts from my Windows user directory and received Errno 2.
 ## Evidence
 The profiling and validation commands passed locally. See Testing_and_Errors.md, Source_Profile.xlsx, profile.html and the screenshots folder. Member_1_Handover.md lists follow-up actions for Members 2 and 3.
 
-## GitHub evidence
-Branch, commit ID and pull request are pending publication.
+## GitHub Evidence
+
+- Contributor: Channabasava
+- Member: 1
+- Branch: day03/channabasava
+- Commit ID: 8e76991
+- Files Uploaded: 21
+- Lines Added: 1,503
+- Pull Request: #2
+- Merge Status: Successfully merged into main
+- Local Regression Testing: 10/10 Passed
+- GitHub Automated Checks: Not configured
+
+## Pull Request Link
+
+https://github.com/channa-123-basava/ShopSphere-Ecommerce-Data-Integration-DAY-03/pull/2
+
+## Final Status
+
+Successfully completed source data discovery, profiling,
+duplicate detection, reference validation, testing,
+documentation and handover to Members 2 and 3.
+
+All original datasets were preserved.
