@@ -1,0 +1,22 @@
+01 PASS | Canonical order IDs; 40 website, 30 mobile
+02 PASS | C026 alias maps to C003; 25 canonical customers
+03 PASS | Normalized mobile maps to C012
+04 PASS | ITEM501 maps to PROD101
+05 PASS | Unresolved customers not guessed
+06 PASS | Unresolved products not guessed
+07 PASS | Day-first dates and exact money
+08 PASS | Invalid website/mobile prices retained as NULL, not invented
+09 PASS | Order/payment exact duplicates audited
+10 PASS | Payment mismatch WEB1008: INR 500
+11 PASS | Payment mismatch MOB2008: INR 200
+12 PASS | Missing payment is not a failed payment
+13 PASS | Missing payment and delivery MOB2006
+14 PASS | Paid order missing delivery WEB1016
+15 PASS | Cancelled order with successful payment/delivered
+16 PASS | Orphan payment/delivery preserved
+17 PASS | Invalid delivery chronology audited
+18 PASS | Negative failed payment amount not imputed
+19 PASS | Every source reconciles to retained plus removed/merged
+20 PASS | Two runs produce byte-identical outputs (no duplicate appends)
+
+MEMBER 2 ACCEPTANCE TESTS: 20 PASS, 0 FAIL

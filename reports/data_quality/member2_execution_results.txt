@@ -1,0 +1,35 @@
+
+SHOPSPHERE MEMBER 2 | DATA MAPPING & CLEANING
+website_orders     raw= 41 retained= 40 removed/merged= 1 variance=0
+mobile_orders      raw= 31 retained= 30 removed/merged= 1 variance=0
+customers          raw= 26 retained= 25 removed/merged= 1 variance=0
+products           raw= 12 retained= 12 removed/merged= 0 variance=0
+payments           raw= 70 retained= 69 removed/merged= 1 variance=0
+deliveries         raw= 69 retained= 69 removed/merged= 0 variance=0
+
+Unified orders: 70 | website=40 mobile=30
+APPROVED_CUSTOMER_ALIAS: 1
+EXACT_DUPLICATE: 3
+INVALID_DELIVERY_CHRONOLOGY: 1
+INVALID_PAYMENT_AMOUNT: 1
+INVALID_STOCK_QUANTITY: 1
+INVALID_UNIT_PRICE: 2
+MISSING_OR_INVALID_CITY: 1
+MISSING_OR_INVALID_EMAIL: 1
+ORPHAN_ORDER_REFERENCE: 2
+UNMATCHED_CUSTOMER: 2
+UNMATCHED_PRODUCT: 2
+
+ORDER CHECKS (flags can overlap)
+CANCELLED_WITH_DELIVERED_RECORD: 12
+CANCELLED_WITH_SUCCESSFUL_PAYMENT: 12
+MISSING_DELIVERY: 2
+MISSING_PAYMENT: 2
+NO_SUCCESSFUL_PAYMENT: 4
+ORPHAN_DELIVERY: 1
+ORPHAN_PAYMENT: 1
+PAID_WITHOUT_DELIVERY: 1
+PAYMENT_AMOUNT_MISMATCH: 2
+UNVERIFIABLE_ORDER_AMOUNT: 2
+
+PASS: row count reconciliation, unique order IDs, valid non-null references, unchanged raw hashes.

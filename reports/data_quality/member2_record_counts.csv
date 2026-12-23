@@ -1,0 +1,7 @@
+source,input_rows,output_rows,removed_or_merged_rows,difference
+website_orders,41,40,1,0
+mobile_orders,31,30,1,0
+customers,26,25,1,0
+products,12,12,0,0
+payments,70,69,1,0
+deliveries,69,69,0,0
