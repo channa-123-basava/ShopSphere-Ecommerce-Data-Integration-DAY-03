@@ -1,0 +1,13 @@
+canonical_product_id,website_product_id,mobile_item_code,product_name,category,mapping_method,in_product_master
+PROD101,PROD101,ITEM501,Nova X Smartphone,Electronics,approved_reference_crosswalk,true
+PROD102,PROD102,ITEM502,WorkPro Laptop,Electronics,approved_reference_crosswalk,true
+PROD103,PROD103,ITEM503,Pulse Wireless Headphones,Electronics,approved_reference_crosswalk,true
+PROD104,PROD104,ITEM504,FitTrack Smartwatch,Wearables,approved_reference_crosswalk,true
+PROD105,PROD105,ITEM505,Ergo Office Chair,Home & Office,approved_reference_crosswalk,true
+PROD106,PROD106,ITEM506,MixMate Blender,Home Appliances,approved_reference_crosswalk,true
+PROD107,PROD107,ITEM507,Runner Sports Shoes,Fashion,approved_reference_crosswalk,true
+PROD108,PROD108,ITEM508,Everyday Cotton T-Shirt,Fashion,approved_reference_crosswalk,true
+PROD109,PROD109,ITEM509,Data Structures Handbook,Books,approved_reference_crosswalk,true
+PROD110,PROD110,ITEM510,Urban Travel Backpack,Accessories,approved_reference_crosswalk,true
+PROD111,PROD111,ITEM511,ViewPlus Monitor,Electronics,approved_reference_crosswalk,true
+PROD112,PROD112,ITEM512,Mechanical Keyboard,Electronics,approved_reference_crosswalk,true
