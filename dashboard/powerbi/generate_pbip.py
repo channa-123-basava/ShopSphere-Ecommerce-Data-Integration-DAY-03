@@ -714,13 +714,36 @@ def _vc(
         vc_objects["title"][0]["properties"]["show"] = {"expr": {"Literal": {"Value": "false"}}}
     elif visual_type == "slicer":
         vc_objects["title"][0]["properties"]["show"] = {"expr": {"Literal": {"Value": "false"}}}
+        vc_objects["padding"] = [
+            {
+                "properties": {
+                    "top": {"expr": {"Literal": {"Value": "4D"}}},
+                    "bottom": {"expr": {"Literal": {"Value": "4D"}}},
+                    "left": {"expr": {"Literal": {"Value": "6D"}}},
+                    "right": {"expr": {"Literal": {"Value": "6D"}}},
+                }
+            }
+        ]
         objects.setdefault("header", [{"properties": {}}])
         objects["header"][0]["properties"].update(
             {
                 "show": {"expr": {"Literal": {"Value": "true"}}},
                 "text": {"expr": {"Literal": {"Value": f"'{title}'"}}},
                 "fontColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#0B1F3A'"}}}}},
+                "textSize": {"expr": {"Literal": {"Value": "9D"}}},
+                "bold": {"expr": {"Literal": {"Value": "true"}}},
             }
+        )
+        objects.setdefault(
+            "items",
+            [
+                {
+                    "properties": {
+                        "fontColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#0F172A'"}}}}},
+                        "textSize": {"expr": {"Literal": {"Value": "9D"}}},
+                    }
+                }
+            ],
         )
 
     sv: dict = {
@@ -769,9 +792,15 @@ def _vc(
 
 
 def _header_banner(page_id: str, title: str, subtitle: str) -> list[dict]:
+    def _lit(val: str) -> dict:
+        return {"expr": {"Literal": {"Value": val}}}
+
+    def _solid(hex_color: str) -> dict:
+        return {"solid": {"color": _lit(f"'{hex_color}'")}}
+
     banner_cfg = {
         "name": f"{page_id}_banner",
-        "layouts": [{"id": 0, "position": {"x": 0, "y": 0, "z": 0, "width": 1280, "height": 54, "tabOrder": 0}}],
+        "layouts": [{"id": 0, "position": {"x": 0, "y": 0, "z": 0, "width": 1280, "height": 48, "tabOrder": 0}}],
         "singleVisual": {
             "visualType": "textbox",
             "drillFilterOtherVisuals": False,
@@ -784,7 +813,7 @@ def _header_banner(page_id: str, title: str, subtitle: str) -> list[dict]:
                                     "textRuns": [
                                         {
                                             "value": title,
-                                            "textStyle": {"fontWeight": "bold", "fontSize": "16pt", "color": "#FFFFFF"},
+                                            "textStyle": {"fontWeight": "bold", "fontSize": "14pt", "color": "#FFFFFF"},
                                         }
                                     ]
                                 },
@@ -792,7 +821,7 @@ def _header_banner(page_id: str, title: str, subtitle: str) -> list[dict]:
                                     "textRuns": [
                                         {
                                             "value": subtitle,
-                                            "textStyle": {"fontSize": "9pt", "color": "#94A3B8"},
+                                            "textStyle": {"fontSize": "8.5pt", "color": "#94A3B8"},
                                         }
                                     ]
                                 },
@@ -802,53 +831,81 @@ def _header_banner(page_id: str, title: str, subtitle: str) -> list[dict]:
                 ],
             },
             "vcObjects": {
-                "background": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "color": {"solid": {"color": {"expr": {"Literal": {"Value": "'#0B1F3A'"}}}}}}}],
-                "border": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
+                "background": [{"properties": {"show": _lit("true"), "color": _solid("#0B1F3A")}}],
+                "border": [{"properties": {"show": _lit("false")}}],
+                "padding": [{"properties": {"top": _lit("4D"), "bottom": _lit("2D"), "left": _lit("12D"), "right": _lit("8D")}}],
             },
         },
     }
     clear_cfg = {
         "name": f"{page_id}_clear_btn",
-        "layouts": [{"id": 0, "position": {"x": 1138, "y": 10, "z": 10, "width": 126, "height": 34, "tabOrder": 10}}],
+        "layouts": [{"id": 0, "position": {"x": 1142, "y": 8, "z": 10, "width": 122, "height": 32, "tabOrder": 10}}],
         "singleVisual": {
             "visualType": "actionButton",
             "drillFilterOtherVisuals": False,
             "objects": {
-                "icon": [{"properties": {"shapeType": {"expr": {"Literal": {"Value": "'reset'"}}}}}],
+                "icon": [
+                    {"properties": {"show": _lit("false")}},
+                    {"properties": {"shapeType": _lit("'blank'")}, "selector": {"id": "default"}},
+                ],
                 "text": [
+                    {"properties": {"show": _lit("true")}},
                     {
                         "properties": {
-                            "show": {"expr": {"Literal": {"Value": "true"}}},
-                            "text": {"expr": {"Literal": {"Value": "'Clear Filters'"}}},
-                            "fontColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#FFFFFF'"}}}}},
-                            "fontSize": {"expr": {"Literal": {"Value": "10D"}}},
-                        }
-                    }
+                            "text": _lit("'Clear Filters'"),
+                            "fontColor": _solid("#FFFFFF"),
+                            "fontSize": _lit("9.5D"),
+                            "bold": _lit("true"),
+                            "horizontalAlignment": _lit("'center'"),
+                            "verticalAlignment": _lit("'middle'"),
+                            "leftMargin": _lit("4D"),
+                            "rightMargin": _lit("4D"),
+                            "topMargin": _lit("2D"),
+                            "bottomMargin": _lit("2D"),
+                        },
+                        "selector": {"id": "default"},
+                    },
+                    {
+                        "properties": {
+                            "text": _lit("'Clear Filters'"),
+                            "fontColor": _solid("#FFFFFF"),
+                            "fontSize": _lit("9.5D"),
+                            "bold": _lit("true"),
+                        },
+                        "selector": {"id": "hover"},
+                    },
                 ],
-                "fill": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "fillColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#0D9488'"}}}}}}}],
-                "outline": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
+                "fill": [
+                    {"properties": {"show": _lit("true")}},
+                    {"properties": {"fillColor": _solid("#0D9488"), "transparency": _lit("0D")}, "selector": {"id": "default"}},
+                    {"properties": {"fillColor": _solid("#14B8A6"), "transparency": _lit("0D")}, "selector": {"id": "hover"}},
+                ],
+                "outline": [
+                    {"properties": {"show": _lit("true")}},
+                    {"properties": {"lineColor": _solid("#2DD4BF"), "weight": _lit("1D"), "transparency": _lit("0D")}, "selector": {"id": "default"}},
+                    {"properties": {"lineColor": _solid("#FFFFFF"), "weight": _lit("1D"), "transparency": _lit("0D")}, "selector": {"id": "hover"}},
+                ],
             },
             "vcObjects": {
-                "background": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
-                "border": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
+                "background": [{"properties": {"show": _lit("false")}}],
+                "border": [{"properties": {"show": _lit("false")}}],
                 "visualLink": [
                     {
                         "properties": {
-                            "show": {"expr": {"Literal": {"Value": "true"}}},
-                            "type": {"expr": {"Literal": {"Value": "'Bookmark'"}}},
-                            "bookmark": {"expr": {"Literal": {"Value": "'BookmarkClearFilters'"}}},
+                            "show": _lit("true"),
+                            "type": _lit("'ClearAllSlicers'"),
                         }
                     }
-                ]
+                ],
             },
         },
     }
     nav_pages = [
-        ("1. Overview", "ReportSectionPage1", 602, 98),
-        ("2. Sales", "ReportSectionPage2", 704, 86),
-        ("3. Customers", "ReportSectionPage3", 794, 102),
-        ("4. Payments", "ReportSectionPage4", 900, 100),
-        ("5. Recon", "ReportSectionPage5", 1004, 96),
+        ("1. Overview", "ReportSectionPage1", 600, 102),
+        ("2. Sales", "ReportSectionPage2", 708, 92),
+        ("3. Customers", "ReportSectionPage3", 806, 108),
+        ("4. Payments", "ReportSectionPage4", 920, 104),
+        ("5. Recon", "ReportSectionPage5", 1030, 96),
     ]
     nav_buttons = []
     for idx, (lbl, target_sec, bx, bw) in enumerate(nav_pages, start=2):
@@ -860,47 +917,77 @@ def _header_banner(page_id: str, title: str, subtitle: str) -> list[dict]:
             or (page_id == "p5" and target_sec == "ReportSectionPage5")
         )
         bg = "#1E3A5F" if is_current else "#132B4C"
+        border_hex = "#0D9488" if is_current else "#475569"
         nav_cfg = {
             "name": f"{page_id}_nav_{idx}",
-            "layouts": [{"id": 0, "position": {"x": bx, "y": 11, "z": idx, "width": bw, "height": 32, "tabOrder": idx}}],
+            "layouts": [{"id": 0, "position": {"x": bx, "y": 8, "z": idx, "width": bw, "height": 32, "tabOrder": idx}}],
             "singleVisual": {
                 "visualType": "actionButton",
                 "drillFilterOtherVisuals": False,
                 "objects": {
+                    "icon": [
+                        {"properties": {"show": _lit("false")}},
+                        {"properties": {"shapeType": _lit("'blank'")}, "selector": {"id": "default"}},
+                    ],
                     "text": [
+                        {"properties": {"show": _lit("true")}},
                         {
                             "properties": {
-                                "show": {"expr": {"Literal": {"Value": "true"}}},
-                                "text": {"expr": {"Literal": {"Value": f"'{lbl}'"}}},
-                                "fontColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#FFFFFF'"}}}}},
-                                "fontSize": {"expr": {"Literal": {"Value": "9D"}}},
-                            }
-                        }
+                                "text": _lit(f"'{lbl}'"),
+                                "fontColor": _solid("#FFFFFF"),
+                                "fontSize": _lit("9.5D"),
+                                "bold": _lit("true" if is_current else "false"),
+                                "horizontalAlignment": _lit("'center'"),
+                                "verticalAlignment": _lit("'middle'"),
+                                "leftMargin": _lit("4D"),
+                                "rightMargin": _lit("4D"),
+                                "topMargin": _lit("2D"),
+                                "bottomMargin": _lit("2D"),
+                            },
+                            "selector": {"id": "default"},
+                        },
+                        {
+                            "properties": {
+                                "text": _lit(f"'{lbl}'"),
+                                "fontColor": _solid("#FFFFFF"),
+                                "fontSize": _lit("9.5D"),
+                                "bold": _lit("true"),
+                            },
+                            "selector": {"id": "hover"},
+                        },
                     ],
-                    "fill": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "fillColor": {"solid": {"color": {"expr": {"Literal": {"Value": f"'{bg}'"}}}}}}}],
-                    "outline": [{"properties": {"show": {"expr": {"Literal": {"Value": "true"}}}, "lineColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#0D9488'" if is_current else "'#334155'"}}}}}}}],
+                    "fill": [
+                        {"properties": {"show": _lit("true")}},
+                        {"properties": {"fillColor": _solid(bg), "transparency": _lit("0D")}, "selector": {"id": "default"}},
+                        {"properties": {"fillColor": _solid("#1D4ED8"), "transparency": _lit("0D")}, "selector": {"id": "hover"}},
+                    ],
+                    "outline": [
+                        {"properties": {"show": _lit("true")}},
+                        {"properties": {"lineColor": _solid(border_hex), "weight": _lit("2D" if is_current else "1D"), "transparency": _lit("0D")}, "selector": {"id": "default"}},
+                        {"properties": {"lineColor": _solid("#14B8A6"), "weight": _lit("2D"), "transparency": _lit("0D")}, "selector": {"id": "hover"}},
+                    ],
                 },
                 "vcObjects": {
-                    "background": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
-                    "border": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
+                    "background": [{"properties": {"show": _lit("false")}}],
+                    "border": [{"properties": {"show": _lit("false")}}],
                     "visualLink": [
                         {
                             "properties": {
-                                "show": {"expr": {"Literal": {"Value": "true"}}},
-                                "type": {"expr": {"Literal": {"Value": "'PageNavigation'"}}},
-                                "navigationSection": {"expr": {"Literal": {"Value": f"'{target_sec}'"}}},
+                                "show": _lit("true"),
+                                "type": _lit("'PageNavigation'"),
+                                "navigationSection": _lit(f"'{target_sec}'"),
                             }
                         }
-                    ]
+                    ],
                 },
             },
         }
-        nav_buttons.append({"x": bx, "y": 11, "z": idx, "width": bw, "height": 32, "config": json.dumps(nav_cfg, separators=(",", ":")), "filters": "[]"})
+        nav_buttons.append({"x": bx, "y": 8, "z": idx, "width": bw, "height": 32, "config": json.dumps(nav_cfg, separators=(",", ":")), "filters": "[]"})
 
     return [
-        {"x": 0, "y": 0, "z": 0, "width": 1280, "height": 54, "config": json.dumps(banner_cfg, separators=(",", ":")), "filters": "[]"},
+        {"x": 0, "y": 0, "z": 0, "width": 1280, "height": 48, "config": json.dumps(banner_cfg, separators=(",", ":")), "filters": "[]"},
         *nav_buttons,
-        {"x": 1138, "y": 10, "z": 10, "width": 126, "height": 34, "config": json.dumps(clear_cfg, separators=(",", ":")), "filters": "[]"},
+        {"x": 1142, "y": 8, "z": 10, "width": 122, "height": 32, "config": json.dumps(clear_cfg, separators=(",", ":")), "filters": "[]"},
     ]
 
 
@@ -914,16 +1001,27 @@ def _global_slicers(page_id: str) -> list[dict]:
     ]
     out = []
     for idx, (label, ent, col, x, w, mode, sync_id) in enumerate(slicer_defs, start=20):
-        extra_obj = {
+        extra_obj: dict = {
             "data": [{"properties": {"mode": {"expr": {"Literal": {"Value": "'Between'" if mode == "between" else "'Dropdown'"}}}}}]
         }
+        if mode == "between":
+            extra_obj["slider"] = [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}]
+            extra_obj["date"] = [
+                {
+                    "properties": {
+                        "fontColor": {"solid": {"color": {"expr": {"Literal": {"Value": "'#0F172A'"}}}}},
+                        "background": {"solid": {"color": {"expr": {"Literal": {"Value": "'#F8FAFC'"}}}}},
+                        "textSize": {"expr": {"Literal": {"Value": "9D"}}},
+                    }
+                }
+            ]
         out.append(
             _vc(
                 name=f"{page_id}_slicer_{col}",
                 x=x,
-                y=60,
+                y=54,
                 w=w,
-                h=52,
+                h=68,
                 z=idx,
                 visual_type="slicer",
                 title=label,
@@ -1100,26 +1198,26 @@ def build_report() -> None:
 
     # Page 1: Executive Overview
     p1_visuals = (
-        _header_banner("p1", "ShopSphere | E-Commerce Business Overview", "Unified Website & Mobile Platform Performance | Currency: INR")
+        _header_banner("p1", "ShopSphere | E-Commerce Business Overview", "Unified Website & Mobile Platform Performance | INR")
         + _global_slicers("p1")
         + [
-            _card("p1_kpi_orders", 16, 120, 200, 82, 30, "Total Orders", "Total Orders"),
-            _card("p1_kpi_gross", 224, 120, 208, 82, 31, "Gross Order Value", "Gross Order Value", "#0D9488"),
-            _card("p1_kpi_paid", 440, 120, 212, 82, 32, "Successful Payment Amount", "Successful Payment Amount", "#16A34A"),
-            _card("p1_kpi_aov", 660, 120, 198, 82, 33, "Average Order Value", "Average Order Value"),
-            _card("p1_kpi_cust", 866, 120, 188, 82, 34, "Unique Customers", "Unique Customers"),
-            _card("p1_kpi_recon", 1062, 120, 202, 82, 35, "Reconciliation Issues", "Reconciliation Issue Count", "#DC2626"),
-            _chart_xy("p1_monthly_rev", 16, 210, 560, 248, 36, "lineChart", "Monthly Revenue Trend (Gross vs Net Paid INR)", "DimDate", "month_year", ["Gross Order Value", "Net Paid Revenue"]),
-            _chart_xy("p1_web_mob", 584, 210, 340, 248, 37, "clusteredColumnChart", "Website vs Mobile Performance", "DimSource", "source_label", ["Total Orders", "Gross Order Value"]),
-            _chart_xy("p1_status_donut", 932, 210, 332, 248, 38, "donutChart", "Order Status Distribution", "DimOrderStatus", "status_label", ["Total Orders"]),
-            _chart_xy("p1_cat_bar", 16, 466, 396, 240, 39, "clusteredBarChart", "Revenue by Product Category", "DimProduct", "category", ["Gross Order Value"]),
-            _chart_xy("p1_city_bar", 420, 466, 380, 240, 40, "clusteredBarChart", "Sales by City", "DimCustomer", "city", ["Gross Order Value"]),
+            _card("p1_kpi_orders", 16, 128, 200, 78, 30, "Total Orders", "Total Orders"),
+            _card("p1_kpi_gross", 224, 128, 208, 78, 31, "Gross Order Value", "Gross Order Value", "#0D9488"),
+            _card("p1_kpi_paid", 440, 128, 212, 78, 32, "Successful Payment Amount", "Successful Payment Amount", "#16A34A"),
+            _card("p1_kpi_aov", 660, 128, 198, 78, 33, "Average Order Value", "Average Order Value"),
+            _card("p1_kpi_cust", 866, 128, 188, 78, 34, "Unique Customers", "Unique Customers"),
+            _card("p1_kpi_recon", 1062, 128, 202, 78, 35, "Reconciliation Issues", "Reconciliation Issue Count", "#DC2626"),
+            _chart_xy("p1_monthly_rev", 16, 214, 560, 240, 36, "lineChart", "Monthly Revenue Trend (Gross vs Net Paid INR)", "DimDate", "month_year", ["Gross Order Value", "Net Paid Revenue"]),
+            _chart_xy("p1_web_mob", 584, 214, 340, 240, 37, "clusteredColumnChart", "Website vs Mobile Performance", "DimSource", "source_label", ["Total Orders", "Gross Order Value"]),
+            _chart_xy("p1_status_donut", 932, 214, 332, 240, 38, "donutChart", "Order Status Distribution", "DimOrderStatus", "status_label", ["Total Orders"]),
+            _chart_xy("p1_cat_bar", 16, 462, 396, 244, 39, "clusteredBarChart", "Revenue by Product Category", "DimProduct", "category", ["Gross Order Value"]),
+            _chart_xy("p1_city_bar", 420, 462, 380, 244, 40, "clusteredBarChart", "Sales by City", "DimCustomer", "city", ["Gross Order Value"]),
             _table_visual(
                 "p1_recent_alerts",
                 808,
-                466,
+                462,
                 456,
-                240,
+                244,
                 41,
                 "Recent Business Alerts (Reconciliation)",
                 [
@@ -1135,18 +1233,18 @@ def build_report() -> None:
 
     # Page 2: Sales and Product Analytics
     p2_visuals = (
-        _header_banner("p2", "Sales Performance & Product Intelligence", "Category Mix, Top 10 Products, Channel Contribution & Low-Stock Risk (Threshold <= 5)")
+        _header_banner("p2", "Sales Performance & Product Intelligence", "Category Mix, Top 10 Products & Low-Stock Risk (<= 5)")
         + _global_slicers("p2")
         + [
-            _chart_xy("p2_monthly_rev", 16, 120, 412, 248, 30, "lineChart", "Monthly Revenue Trend (Gross vs Active INR)", "DimDate", "month_year", ["Gross Order Value", "Active Order Value"]),
-            _chart_xy("p2_cat_bar", 436, 120, 404, 248, 31, "clusteredBarChart", "Sales by Category (Gross INR)", "DimProduct", "category", ["Gross Order Value"]),
-            _chart_xy("p2_top10_prod", 848, 120, 416, 248, 32, "clusteredBarChart", "Top 10 Products by Sales Value", "DimProduct", "product_name", ["Gross Order Value"], top_n=10),
+            _chart_xy("p2_monthly_rev", 16, 130, 412, 248, 30, "lineChart", "Monthly Revenue Trend (Gross vs Active INR)", "DimDate", "month_year", ["Gross Order Value", "Active Order Value"]),
+            _chart_xy("p2_cat_bar", 436, 130, 404, 248, 31, "clusteredBarChart", "Sales by Category (Gross INR)", "DimProduct", "category", ["Gross Order Value"]),
+            _chart_xy("p2_top10_prod", 848, 130, 416, 248, 32, "clusteredBarChart", "Top 10 Products by Sales Value", "DimProduct", "product_name", ["Gross Order Value"], top_n=10),
             _vc(
                 name="p2_scatter",
                 x=16,
-                y=376,
+                y=386,
                 w=412,
-                h=330,
+                h=320,
                 z=33,
                 visual_type="scatterChart",
                 title="Units Sold vs Sales Revenue by Product",
@@ -1164,13 +1262,13 @@ def build_report() -> None:
                     {"Measure": {"Expression": {"SourceRef": {"Source": "m"}}, "Property": "Gross Order Value"}, "Name": "_Measures.Gross Order Value"},
                 ],
             ),
-            _chart_xy("p2_source_contrib", 436, 376, 320, 330, 34, "stackedColumnChart", "Source System Contribution by Month", "DimDate", "month_year", ["Gross Order Value"], series_ent_col=("DimSource", "source_label")),
+            _chart_xy("p2_source_contrib", 436, 386, 320, 320, 34, "stackedColumnChart", "Source System Contribution by Month", "DimDate", "month_year", ["Gross Order Value"], series_ent_col=("DimSource", "source_label")),
             _table_visual(
                 "p2_prod_stock_table",
                 764,
-                376,
+                386,
                 500,
-                330,
+                320,
                 35,
                 "Product Sales & Low-Stock Risk Monitor (Threshold <= 5)",
                 [
@@ -1220,17 +1318,17 @@ def build_report() -> None:
 
     # Page 3: Customer and Geographical Analytics
     p3_visuals = (
-        _header_banner("p3", "Customer Intelligence & Regional Performance", "Repeat Purchase Behavior, City Contribution & Top Customer Value")
+        _header_banner("p3", "Customer Intelligence & Regional Performance", "Repeat Purchase Behavior, City Contribution & Customer Value")
         + _global_slicers("p3")
         + [
-            _card("p3_kpi_unique", 16, 120, 240, 82, 30, "Unique Customers", "Unique Customers"),
-            _card("p3_kpi_repeat", 264, 120, 240, 82, 31, "Repeat Customers (>1 Order)", "Repeat Customers", "#16A34A"),
-            _card("p3_kpi_freq", 512, 120, 240, 82, 32, "Orders Per Customer", "Orders Per Customer"),
-            _card("p3_kpi_avgval", 760, 120, 250, 82, 33, "Avg Customer Purchase Value", "Average Customer Purchase Value", "#0D9488"),
-            _card("p3_kpi_new", 1018, 120, 246, 82, 34, "One-Time Customers", "New Customers"),
-            _chart_xy("p3_top10_cust", 16, 210, 490, 246, 35, "clusteredBarChart", "Top 10 Customers by Purchase Value", "DimCustomer", "customer_name", ["Gross Order Value"], top_n=10),
-            _chart_xy("p3_city_sales", 514, 210, 440, 246, 36, "clusteredBarChart", "Sales by City (Gross INR)", "DimCustomer", "city", ["Gross Order Value"]),
-            _chart_xy("p3_new_vs_rep", 962, 210, 302, 246, 37, "donutChart", "New vs Repeat Customers", "DimCustomer", "customer_segment", ["Unique Customers"]),
+            _card("p3_kpi_unique", 16, 128, 240, 78, 30, "Unique Customers", "Unique Customers"),
+            _card("p3_kpi_repeat", 264, 128, 240, 78, 31, "Repeat Customers (>1 Order)", "Repeat Customers", "#16A34A"),
+            _card("p3_kpi_freq", 512, 128, 240, 78, 32, "Orders Per Customer", "Orders Per Customer"),
+            _card("p3_kpi_avgval", 760, 128, 250, 78, 33, "Avg Customer Purchase Value", "Average Customer Purchase Value", "#0D9488"),
+            _card("p3_kpi_new", 1018, 128, 246, 78, 34, "One-Time Customers", "New Customers"),
+            _chart_xy("p3_top10_cust", 16, 214, 490, 242, 35, "clusteredBarChart", "Top 10 Customers by Purchase Value", "DimCustomer", "customer_name", ["Gross Order Value"], top_n=10),
+            _chart_xy("p3_city_sales", 514, 214, 440, 242, 36, "clusteredBarChart", "Sales by City (Gross INR)", "DimCustomer", "city", ["Gross Order Value"]),
+            _chart_xy("p3_new_vs_rep", 962, 214, 302, 242, 37, "donutChart", "New vs Repeat Customers", "DimCustomer", "customer_segment", ["Unique Customers"]),
             _chart_xy("p3_cust_freq", 16, 464, 430, 242, 38, "clusteredColumnChart", "Customer Purchase Frequency Distribution", "DimCustomer", "lifetime_orders", ["Unique Customers"]),
             _table_visual(
                 "p3_cust_detail",
@@ -1258,9 +1356,9 @@ def build_report() -> None:
         _vc(
             name="p4_slicer_pay_status",
             x=16,
-            y=120,
+            y=128,
             w=155,
-            h=82,
+            h=78,
             z=30,
             visual_type="slicer",
             title="Payment Status",
@@ -1272,9 +1370,9 @@ def build_report() -> None:
         _vc(
             name="p4_slicer_delv_status",
             x=179,
-            y=120,
+            y=128,
             w=155,
-            h=82,
+            h=78,
             z=31,
             visual_type="slicer",
             title="Delivery Status",
@@ -1286,9 +1384,9 @@ def build_report() -> None:
         _vc(
             name="p4_slicer_pay_method",
             x=342,
-            y=120,
+            y=128,
             w=155,
-            h=82,
+            h=78,
             z=32,
             visual_type="slicer",
             title="Payment Method",
@@ -1299,20 +1397,20 @@ def build_report() -> None:
         ),
     ]
     p4_visuals = (
-        _header_banner("p4", "Payment & Fulfillment Monitoring", "Payment Success Rates, Courier Delivery Status & Order-to-Payment Alignment (Right-click for Order Drill-Through)")
+        _header_banner("p4", "Payment & Fulfillment Monitoring", "Payments, Deliveries & Right-Click Order Drill-Through")
         + _global_slicers("p4")
         + p4_extra_slicers
         + [
-            _card("p4_kpi_succ_amt", 505, 120, 195, 82, 33, "Successful Payment Amount", "Successful Payment Amount", "#16A34A"),
-            _card("p4_kpi_fail_amt", 708, 120, 180, 82, 34, "Failed Payment Amount", "Failed Payment Amount", "#DC2626"),
-            _card("p4_kpi_pend_delv", 896, 120, 180, 82, 35, "Pending Deliveries", "Pending Deliveries", "#D97706"),
-            _card("p4_kpi_paid_nodelv", 1084, 120, 180, 82, 36, "Paid Without Delivery", "Paid Without Delivery", "#DC2626"),
+            _card("p4_kpi_succ_amt", 505, 128, 195, 78, 33, "Successful Payment Amount", "Successful Payment Amount", "#16A34A"),
+            _card("p4_kpi_fail_amt", 708, 128, 180, 78, 34, "Failed Payment Amount", "Failed Payment Amount", "#DC2626"),
+            _card("p4_kpi_pend_delv", 896, 128, 180, 78, 35, "Pending Deliveries", "Pending Deliveries", "#D97706"),
+            _card("p4_kpi_paid_nodelv", 1084, 128, 180, 78, 36, "Paid Without Delivery", "Paid Without Delivery", "#DC2626"),
             _vc(
                 name="p4_pay_donut",
                 x=16,
-                y=210,
+                y=214,
                 w=330,
-                h=246,
+                h=242,
                 z=37,
                 visual_type="donutChart",
                 title="Payment Status Distribution",
@@ -1326,9 +1424,9 @@ def build_report() -> None:
             _vc(
                 name="p4_pay_method_stack",
                 x=354,
-                y=210,
+                y=214,
                 w=470,
-                h=246,
+                h=242,
                 z=38,
                 visual_type="stackedColumnChart",
                 title="Payment Method Performance by Status (INR)",
@@ -1347,9 +1445,9 @@ def build_report() -> None:
             _vc(
                 name="p4_delv_bar",
                 x=832,
-                y=210,
+                y=214,
                 w=432,
-                h=246,
+                h=242,
                 z=39,
                 visual_type="clusteredBarChart",
                 title="Delivery Status Distribution",
@@ -1409,21 +1507,21 @@ def build_report() -> None:
 
     # Page 5: Reconciliation and Data Quality
     p5_visuals = (
-        _header_banner("p5", "Order Reconciliation & Data Quality Control", "All 6 Mandatory Exception Scenarios | Overlapping Issue Instances (30) vs Distinct Affected Orders (17)")
+        _header_banner("p5", "Order Reconciliation & Data Quality Control", "All 6 Mandatory Exception Scenarios | Issue Instances vs Distinct Orders")
         + _global_slicers("p5")
         + [
-            _card("p5_kpi_total_issues", 16, 120, 200, 82, 30, "Total Reconciliation Issues", "Reconciliation Issue Count", "#DC2626"),
-            _card("p5_kpi_dist_orders", 224, 120, 200, 82, 31, "Distinct Affected Orders", "Distinct Affected Orders", "#0B1F3A"),
-            _card("p5_kpi_miss_pay", 432, 120, 200, 82, 32, "Missing Payment Orders", "Missing Payment Orders", "#D97706"),
-            _card("p5_kpi_mismatch", 640, 120, 200, 82, 33, "Payment Mismatches", "Payment Mismatch Count", "#D97706"),
-            _card("p5_kpi_canc_paid", 848, 120, 208, 82, 34, "Cancelled Paid Orders", "Cancelled Paid Orders", "#DC2626"),
-            _card("p5_kpi_paid_nodelv", 1064, 120, 200, 82, 35, "Paid Without Delivery", "Paid Without Delivery", "#DC2626"),
+            _card("p5_kpi_total_issues", 16, 128, 200, 78, 30, "Total Reconciliation Issues", "Reconciliation Issue Count", "#DC2626"),
+            _card("p5_kpi_dist_orders", 224, 128, 200, 78, 31, "Distinct Affected Orders", "Distinct Affected Orders", "#0B1F3A"),
+            _card("p5_kpi_miss_pay", 432, 128, 200, 78, 32, "Missing Payment Orders", "Missing Payment Orders", "#D97706"),
+            _card("p5_kpi_mismatch", 640, 128, 200, 78, 33, "Payment Mismatches", "Payment Mismatch Count", "#D97706"),
+            _card("p5_kpi_canc_paid", 848, 128, 208, 78, 34, "Cancelled Paid Orders", "Cancelled Paid Orders", "#DC2626"),
+            _card("p5_kpi_paid_nodelv", 1064, 128, 200, 78, 35, "Paid Without Delivery", "Paid Without Delivery", "#DC2626"),
             _vc(
                 name="p5_issues_by_type",
                 x=16,
-                y=210,
+                y=214,
                 w=360,
-                h=228,
+                h=226,
                 z=36,
                 visual_type="clusteredBarChart",
                 title="Reconciliation Issues by Type",
@@ -1434,13 +1532,13 @@ def build_report() -> None:
                     {"Measure": {"Expression": {"SourceRef": {"Source": "m"}}, "Property": "Reconciliation Issue Count"}, "Name": "_Measures.Reconciliation Issue Count"},
                 ],
             ),
-            _chart_xy("p5_issues_month", 384, 210, 280, 228, 37, "clusteredColumnChart", "Reconciliation Issues by Month", "DimDate", "month_year", ["Reconciliation Issue Count"]),
+            _chart_xy("p5_issues_month", 384, 214, 280, 226, 37, "clusteredColumnChart", "Reconciliation Issues by Month", "DimDate", "month_year", ["Reconciliation Issue Count"]),
             _vc(
                 name="p5_amt_compare",
                 x=672,
-                y=210,
+                y=214,
                 w=320,
-                h=228,
+                h=226,
                 z=38,
                 visual_type="clusteredBarChart",
                 title="Expected vs Paid Amount by Issue Type",
@@ -1458,9 +1556,9 @@ def build_report() -> None:
             _vc(
                 name="p5_diff_dist",
                 x=1000,
-                y=210,
+                y=214,
                 w=264,
-                h=228,
+                h=226,
                 z=39,
                 visual_type="clusteredBarChart",
                 title="Difference Amount Distribution (Abs INR)",
@@ -1474,9 +1572,9 @@ def build_report() -> None:
             _table_visual(
                 "p5_recon_detail",
                 16,
-                446,
+                448,
                 1248,
-                260,
+                258,
                 40,
                 "Interactive Reconciliation Control Table (Use Visual '...' -> Export Data for Filtered CSV)",
                 [
@@ -1539,13 +1637,13 @@ def build_report() -> None:
     )
 
     # Page 6: Drill-Through Order & Payment Detail
-    p6_visuals = _header_banner("p6", "Order & Payment Drill-Through Detail", "Right-click any Order ID on Pages 1–5 -> Drill through -> Order Detail") + [
+    p6_visuals = _header_banner("p6", "Order & Payment Drill-Through Detail", "Right-click any Order ID -> Drill through -> Order Detail") + [
         _table_visual(
             "p6_order_hdr",
             16,
-            66,
+            56,
             1248,
-            140,
+            148,
             20,
             "Selected Order Financial Summary",
             [
