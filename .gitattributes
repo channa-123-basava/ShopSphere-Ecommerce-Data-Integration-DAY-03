@@ -3,6 +3,9 @@ data/raw/*.csv -text
 data/reference/*.csv -text
 data/MANIFEST.json -text
 
+# Preserve exact uploaded line endings for legacy helper scripts
+Python/*.py -text
+
 # Keep generated CSVs, Python, and SQL files consistent with LF
 *.py text eol=lf
 *.sql text eol=lf
