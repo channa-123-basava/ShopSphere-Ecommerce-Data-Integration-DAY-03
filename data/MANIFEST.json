@@ -1,0 +1,56 @@
+{
+  "dataset_version": "1.0",
+  "synthetic": true,
+  "files": [
+    {
+      "file": "data/raw/customers.csv",
+      "rows": 26,
+      "sha256": "74af366f327059611b2b21014dde0c378968c7b79b90d57ad0dac5cd7e4e6546"
+    },
+    {
+      "file": "data/raw/deliveries.csv",
+      "rows": 69,
+      "sha256": "cc336953580b0a694f057c045f6821598c94185c72add118a372cdc95751317b"
+    },
+    {
+      "file": "data/raw/mobile_orders.csv",
+      "rows": 31,
+      "sha256": "c38f89288f0f6940fb853419f9576d8c017961b3e3d5979b76b015582e9b80e7"
+    },
+    {
+      "file": "data/raw/payments.csv",
+      "rows": 70,
+      "sha256": "8ea05e12d2cbf9ff159e49ffcf19e9f22dbf02f4494e9fa6d9a2ecd49d41741a"
+    },
+    {
+      "file": "data/raw/products.csv",
+      "rows": 12,
+      "sha256": "4b732902465b61887cd55d721f4b8afcdecfcc28522987a2b08c9d816daca0a3"
+    },
+    {
+      "file": "data/raw/website_orders.csv",
+      "rows": 41,
+      "sha256": "7d7266cb43b3b7e4602bd82cec6d6ef725e21cba316c60192ebf8a25dd941cd7"
+    },
+    {
+      "file": "data/reference/city_standardization.csv",
+      "rows": 17,
+      "sha256": "ff2f1ae0722f8492f4300d20d7428125a8ac241c57ac2fddab7911fe3c400294"
+    },
+    {
+      "file": "data/reference/customer_identity_crosswalk.csv",
+      "rows": 26,
+      "sha256": "b745965e91da584bd71a4d5467a16175ecc7758274d8b8e75af6a2d5fbce2ab6"
+    },
+    {
+      "file": "data/reference/known_test_scenarios.csv",
+      "rows": 20,
+      "sha256": "1e1b74b39b154f0eab31918ec5ac05cf9925f6b2bfd1084cdd2da7cda4209eb0"
+    },
+    {
+      "file": "data/reference/product_id_crosswalk.csv",
+      "rows": 12,
+      "sha256": "9d3b2e3789b148383f0032c8d78f8d78008f83d94ed1d160dceec64023eee151"
+    }
+  ]
+}

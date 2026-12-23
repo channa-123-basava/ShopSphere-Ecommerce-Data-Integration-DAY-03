@@ -1,0 +1,7 @@
+dataset_name,file_path,record_count,manifest_expected_rows,column_count,columns,business_key,exact_duplicate_rows,duplicate_business_keys,missing_blank_cells,invalid_value_anomalies,sha256_verified
+website_orders,data/raw/website_orders.csv,41,41,7,website_order_id|customer_id|product_id|order_date|quantity|unit_price|order_status,website_order_id,1,1,0,1,True
+mobile_orders,data/raw/mobile_orders.csv,31,31,7,mobile_order_id|customer_mobile|item_code|purchase_date|item_quantity|selling_price|status,mobile_order_id,1,1,0,1,True
+customers,data/raw/customers.csv,26,26,6,customer_id|customer_name|email|mobile_number|city|registration_date,customer_id,0,0,2,0,True
+products,data/raw/products.csv,12,12,6,product_id|product_name|category|brand|unit_price|stock_quantity,product_id,0,0,0,1,True
+payments,data/raw/payments.csv,70,70,6,payment_id|order_reference|payment_date|payment_method|payment_amount|payment_status,payment_id,1,1,0,1,True
+deliveries,data/raw/deliveries.csv,69,69,6,delivery_id|order_reference|courier_partner|dispatch_date|delivery_date|delivery_status,delivery_id,0,0,0,1,True

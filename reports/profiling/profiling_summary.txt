@@ -1,0 +1,55 @@
+================================================================================
+SHOPSPHERE E-COMMERCE DATA INTEGRATION - MEMBER 1 SOURCE DATA PROFILING SUMMARY
+================================================================================
+Manifest Check: PASS (10 raw/reference files verified immutable)
+
+1. DATASET RECORD COUNTS & OVERVIEW
+--------------------------------------------------------------------------------
+- website_orders   | rows= 41 | cols= 7 | exact_dups=1 | blank_cells=0 | invalid_vals=1 | key=website_order_id
+- mobile_orders    | rows= 31 | cols= 7 | exact_dups=1 | blank_cells=0 | invalid_vals=1 | key=mobile_order_id
+- customers        | rows= 26 | cols= 6 | exact_dups=0 | blank_cells=2 | invalid_vals=0 | key=customer_id
+- products         | rows= 12 | cols= 6 | exact_dups=0 | blank_cells=0 | invalid_vals=1 | key=product_id
+- payments         | rows= 70 | cols= 6 | exact_dups=1 | blank_cells=0 | invalid_vals=1 | key=payment_id
+- deliveries       | rows= 69 | cols= 6 | exact_dups=0 | blank_cells=0 | invalid_vals=1 | key=delivery_id
+
+2. MISSING VALUES & INVALID FIELD ANOMALIES
+--------------------------------------------------------------------------------
+- website_orders.unit_price: blank=0, placeholder=1, domain_invalid=0 (WEB1022=N/A)
+- mobile_orders.selling_price: blank=0, placeholder=0, domain_invalid=1 (MOB2019=-50.00)
+- customers.email: blank=1, placeholder=0, domain_invalid=0 (C012=<BLANK>)
+- customers.city: blank=1, placeholder=0, domain_invalid=0 (C020=<BLANK>)
+- products.stock_quantity: blank=0, placeholder=1, domain_invalid=0 (PROD112=N/A)
+- payments.payment_amount: blank=0, placeholder=0, domain_invalid=1 (PAY0053=-120.00)
+- deliveries.delivery_date: blank=0, placeholder=0, domain_invalid=1 (DEL0056(28/02/2026<2026-03-01))
+
+3. DUPLICATE RECORDS & CUSTOMER IDENTITY COLLISIONS
+--------------------------------------------------------------------------------
+- [EXACT_ROW_DUPLICATE] website_orders: key=WEB1005 rows=6|42 -> Deduplicate exact duplicate row in downstream cleaning
+- [EXACT_ROW_DUPLICATE] mobile_orders: key=MOB2005 rows=6|32 -> Deduplicate exact duplicate row in downstream cleaning
+- [EXACT_ROW_DUPLICATE] payments: key=PAY0005 rows=6|71 -> Deduplicate exact duplicate row in downstream cleaning
+- [SHARED_NORMALIZED_MOBILE_ALIAS] customers: key=9876510003 (C003,C026) rows=4|27 -> Resolve via approved customer_identity_crosswalk.csv (C026 -> C003)
+- [SHARED_CUSTOMER_NAME] customers: key=ishaan patel (C003,C026) rows=4|27 -> Never merge by name alone; use crosswalk + verified mobile
+
+4. WEBSITE VS MOBILE ORDER COMPARISON & CROSS-DATASET KEYS
+--------------------------------------------------------------------------------
+- record_count_raw: WEB=[41] | MOB=[31] => Website has 41 raw rows (40 unique); Mobile has 31 raw rows (30 unique)
+- order_identifier_column: WEB=[website_order_id (WEB1001..WEB1040)] | MOB=[mobile_order_id (MOB2001..MOB2030)] => Map to canonical order_id = WEB-<id> / MOB-<id> + source_system
+- customer_key_column: WEB=[customer_id (direct ID + C026 alias)] | MOB=[customer_mobile (plain, hyphenated, +91 prefixed)] => Website uses customer_identity_crosswalk.csv; Mobile requires last-10-digit unique match
+- product_key_column: WEB=[product_id (PROD101..PROD112)] | MOB=[item_code (ITEM501..ITEM512)] => Mobile item_code maps via product_id_crosswalk.csv to PRODxxx
+- date_column_and_formats: WEB=[order_date (DD/MM/YYYY, DD-Mon-YYYY, DD-MM-YYYY, YYYY-MM-DD)] | MOB=[purchase_date (DD/MM/YYYY, DD-Mon-YYYY, DD-MM-YYYY, YYYY-MM-DD)] => Day-first parsing required for slash/dash numeric dates -> ISO YYYY-MM-DD
+- quantity_column: WEB=[quantity (int 1..3)] | MOB=[item_quantity (int 1..4)] => Rename both to canonical quantity
+- price_column_and_anomalies: WEB=[unit_price (contains N/A on WEB1022)] | MOB=[selling_price (contains -50.00 on MOB2019)] => Rename to unit_price; reject N/A and negative prices -> NULL + quarantine
+- status_column_and_variants: WEB=[order_status (CANCELLED|Cancelled|Confirmed|DELIVERED|Delivered|PROCESSING|Returned|Shipped|cancelled|placed)] | MOB=[status (Cancelled|Delivered|IN TRANSIT|Pending|Processing|confirmed|returned)] => Normalize case + map 'IN TRANSIT'->shipped, 'Canceled'->cancelled
+- unmatched_customer_references: WEB=[C999] | MOB=[9999999999] => Flag unmatched customers (C999, 9999999999); never guess or fuzzy merge
+- unmatched_product_references: WEB=[PROD999] | MOB=[ITEM999] => Flag unmatched products (PROD999, ITEM999); never invent products
+- cross_dataset_payment_coverage: WEB=[missing_payment=WEB1010] | MOB=[missing_payment=MOB2006] => Orphan payment order_references=WEB9999
+- cross_dataset_delivery_coverage: WEB=[missing_delivery=WEB1016] | MOB=[missing_delivery=MOB2006] => Orphan delivery order_references=MOB2999
+
+5. KEY RISKS HANDED OVER TO MEMBERS 2, 3, AND 4
+--------------------------------------------------------------------------------
+- Website uses product_id (PROD101-112) & customer_id (C001-C026, C999); Mobile uses item_code (ITEM501-512) & customer_mobile.
+- C026 ('  ISHAAN PATEL ') shares normalized mobile 9876510003 with C003; resolve strictly via customer_identity_crosswalk.csv.
+- Unknown references C999, 9999999999, PROD999, ITEM999, WEB9999, MOB2999 must never be guessed or silently dropped.
+- Numeric/date anomalies: WEB1022 unit_price='N/A', PROD112 stock_quantity='N/A', MOB2019 selling_price='-50.00', PAY0053 payment_amount='-120.00', DEL0056 delivery_date < dispatch_date.
+- Mixed date formats (YYYY-MM-DD, DD/MM/YYYY, DD-MM-YYYY, DD-Mon-YYYY) require explicit day-first parsing.
+- Mixed status variants ('Canceled', 'IN TRANSIT', 'SUCCESS', 'successful ') require canonical mapping.

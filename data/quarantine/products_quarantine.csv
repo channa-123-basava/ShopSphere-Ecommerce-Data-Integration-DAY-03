@@ -1,0 +1,2 @@
+source_file,source_row,business_key,rejection_reason,rejection_type,action_taken,raw_record
+products.csv,13,PROD112,INVALID_STOCK_QUANTITY,FIELD_NULLIFIED,retained_null_stock_quantity,"{""brand"": ""KeyWorks"", ""category"": ""Electronics"", ""product_id"": ""PROD112"", ""product_name"": ""Mechanical Keyboard"", ""stock_quantity"": ""N/A"", ""unit_price"": ""3999.00""}"

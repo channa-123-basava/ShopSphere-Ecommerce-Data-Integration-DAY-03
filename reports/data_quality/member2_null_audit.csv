@@ -1,0 +1,16 @@
+table,record_id,column,source_file,source_key,issue_code,load_value
+Customers,C012,email,customers.csv,C012,MISSING_OR_INVALID_EMAIL,SQL NULL
+Customers,C020,city,customers.csv,C020,MISSING_OR_INVALID_CITY,SQL NULL
+Products,PROD112,stock_quantity,products.csv,PROD112,INVALID_STOCK_QUANTITY,SQL NULL
+Orders,WEB-WEB1011,customer_id,website_orders.csv,WEB1011,UNMATCHED_CUSTOMER,SQL NULL
+Orders,MOB-MOB2011,customer_id,mobile_orders.csv,MOB2011,UNMATCHED_CUSTOMER,SQL NULL
+Order_Items,WEB-WEB1012-01,product_id,website_orders.csv,WEB1012,UNMATCHED_PRODUCT,SQL NULL
+Order_Items,WEB-WEB1022-01,unit_price,website_orders.csv,WEB1022,INVALID_UNIT_PRICE,SQL NULL
+Order_Items,WEB-WEB1022-01,line_amount,website_orders.csv,WEB1022,INVALID_UNIT_PRICE,SQL NULL
+Order_Items,MOB-MOB2012-01,product_id,mobile_orders.csv,MOB2012,UNMATCHED_PRODUCT,SQL NULL
+Order_Items,MOB-MOB2019-01,unit_price,mobile_orders.csv,MOB2019,INVALID_UNIT_PRICE,SQL NULL
+Order_Items,MOB-MOB2019-01,line_amount,mobile_orders.csv,MOB2019,INVALID_UNIT_PRICE,SQL NULL
+Payments,PAY0053,payment_amount,payments.csv,PAY0053,INVALID_PAYMENT_AMOUNT,SQL NULL
+Payments,PAY9999,order_id,payments.csv,PAY9999,ORPHAN_ORDER_REFERENCE,SQL NULL
+Deliveries,DEL0056,delivery_date,deliveries.csv,DEL0056,INVALID_DELIVERY_CHRONOLOGY,SQL NULL
+Deliveries,DEL9999,order_id,deliveries.csv,DEL9999,ORPHAN_ORDER_REFERENCE,SQL NULL

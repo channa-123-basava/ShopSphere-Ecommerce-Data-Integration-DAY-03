@@ -5,7 +5,7 @@ import shutil
 import tempfile
 from collections import Counter
 from pathlib import Path
-from run_member2 import pipeline, money, date, phone
+from run_member2 import pipeline, money, date, phone, read, ORDER_ITEM
 
 def main():
     root=Path(__file__).resolve().parents[2]
@@ -41,9 +41,14 @@ def main():
         check("Invalid delivery chronology audited",deliveries["DEL0056"]["delivery_date"]=="" and any(r["issue_code"]=="INVALID_DELIVERY_CHRONOLOGY" for r in result["issues"]))
         check("Negative failed payment amount not imputed",payments["PAY0053"]["payment_amount"]=="" and payments["PAY0053"]["payment_status"]=="failed")
         check("Every source reconciles to retained plus removed/merged",all(row["difference"]==0 for row in result["counts"]))
+        items=result["order_items"]
+        check("70 exported order items; unique deterministic item IDs",len(items)==70 and len({r["order_item_id"] for r in items})==70 and all(r["order_item_id"]==r["order_id"]+"-01" for r in items))
+        check("Each order item matches original unified order and valid order FK",all(r["order_id"] in orders and all(r[k]==orders[r["order_id"]][k] for k in ("product_id","quantity","unit_price")) and r["line_amount"]==orders[r["order_id"]]["order_amount"] for r in items))
+        check("Order-item CSV has exact SQL contract and identical values",read(temp/"data/processed/cleaned_order_items.csv")==items and list(items[0])==ORDER_ITEM)
+        check("All 15 nullable cells explained by source audit",len(result["null_audit"])==15 and all(r["issue_code"]!="OPTIONAL_SOURCE_FIELD_BLANK_REVIEW" for r in result["null_audit"]))
         outputs=lambda:{str(p.relative_to(temp)):p.read_bytes() for p in temp.rglob("*.csv") if ("processed" in p.parts or "quarantine" in p.parts or "reports" in p.parts)}
         before=outputs()
         with contextlib.redirect_stdout(io.StringIO()): pipeline(temp)
         check("Two runs produce byte-identical outputs (no duplicate appends)",before==outputs())
-        print("\nMEMBER 2 ACCEPTANCE TESTS: 20 PASS, 0 FAIL")
+        print("\nMEMBER 2 ACCEPTANCE TESTS: 24 PASS, 0 FAIL")
 if __name__=="__main__": main()

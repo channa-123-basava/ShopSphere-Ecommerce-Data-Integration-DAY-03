@@ -1,0 +1,7 @@
+dataset,raw_rows,clean_rows,removed_or_merged_rows,field_rejections_nullified,quarantine_records,variance
+customers,26,25,1,2,3,0
+products,12,12,0,1,1,0
+orders (website+mobile),72,70,2,6,8,0
+order_items,70,70,0,0,0,0
+payments,70,69,1,2,3,0
+deliveries,69,69,0,2,2,0

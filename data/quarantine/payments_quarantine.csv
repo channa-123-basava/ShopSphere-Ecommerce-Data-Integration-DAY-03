@@ -1,0 +1,4 @@
+source_file,source_row,business_key,rejection_reason,rejection_type,action_taken,raw_record
+payments.csv,71,PAY0005,EXACT_DUPLICATE,ROW_DEDUPLICATED,removed_exact_duplicate,"{""order_reference"": ""WEB1005"", ""payment_amount"": ""8997.00"", ""payment_date"": ""16/01/2026"", ""payment_id"": ""PAY0005"", ""payment_method"": ""UPI"", ""payment_status"": ""Successful""}"
+payments.csv,54,PAY0053,INVALID_OR_NEGATIVE_PAYMENT_AMOUNT,FIELD_NULLIFIED,retained_null_payment_amount,"{""order_reference"": ""MOB2015"", ""payment_amount"": ""-120.00"", ""payment_date"": ""20/02/2026"", ""payment_id"": ""PAY0053"", ""payment_method"": ""Wallet"", ""payment_status"": ""Failed""}"
+payments.csv,70,PAY9999,ORPHAN_ORDER_REFERENCE,FIELD_NULLIFIED,retained_null_order_id_for_reconciliation,"{""order_reference"": ""WEB9999"", ""payment_amount"": ""1299.00"", ""payment_date"": ""2026-04-15"", ""payment_id"": ""PAY9999"", ""payment_method"": ""UPI"", ""payment_status"": ""Successful""}"

@@ -1,0 +1,21 @@
+reference,scenario,expected_observation
+WEB1011,unmatched_customer_reference,Customer reference C999 has no customer master match.
+WEB1012,unmatched_product_reference,Product reference PROD999 has no product crosswalk match.
+MOB2011,unmatched_mobile_customer,Mobile number does not match any customer after normalisation.
+MOB2012,unmapped_mobile_product,Item code ITEM999 is absent from product crosswalk.
+WEB1008,payment_amount_mismatch,Successful payment is ₹500 below calculated order amount.
+MOB2008,payment_amount_mismatch,Successful payment is ₹200 below calculated order amount.
+WEB1010,missing_payment_record,No payment row exists for this order.
+MOB2006,missing_payment_and_delivery,No payment or delivery row exists for this order.
+PAY9999,orphan_payment,"Payment references WEB9999, which is not in either order source."
+WEB1015,cancelled_order_successful_payment,Order cancelled while successful payment exists.
+WEB1016,paid_order_missing_delivery,Successful payment exists but delivery row is absent.
+WEB1017,cancelled_order_delivered,Cancelled order has a delivery marked delivered.
+WEB1022,invalid_unit_price,Website unit_price contains N/A.
+MOB2019,negative_selling_price,Mobile selling_price is negative.
+MOB2018,invalid_delivery_chronology,Delivery date precedes dispatch date.
+DEL9999,orphan_delivery,"Delivery references MOB2999, which is not in either order source."
+WEB1005,duplicate_website_order,Exact duplicate order row is present.
+MOB2005,duplicate_mobile_order,Exact duplicate order row is present.
+PAY0005,duplicate_payment_row,Exact duplicate payment row is present.
+C026,customer_alias,C026 is the same person as canonical customer C003; use the identity crosswalk.

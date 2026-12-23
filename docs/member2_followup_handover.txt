@@ -1,0 +1,28 @@
+ShopSphere Day 03 - Member 2 follow-up
+=====================================
+The separate Order_Items file was omitted from the first export.
+The original six processed CSVs are unchanged byte-for-byte.
+The new file contains 70 rows (one item per accepted order). Its fields
+match the shared MySQL contract: order_item_id, order_id, product_id,
+quantity, unit_price, line_amount.
+
+Extract into the existing Git repository, keeping folder paths.
+Updated Python scripts regenerate the export and the null audit.
+Run from repository root:
+  python src/integration/run_member2.py
+  python src/integration/test_member2.py
+The supplied starter inputs produce 24 passing tests.
+
+Database load instructions:
+- Load Customers and Products first, then Orders (project order header columns
+  from cleaned_orders.csv), then Order_Items from cleaned_order_items.csv,
+  then Payments and Deliveries.
+- Do not import unified_orders.csv separately if cleaned_orders.csv was used.
+- Do not auto-generate another set of Order_Items if importing the new CSV.
+- Convert empty CSV values to SQL NULL for nullable fields; do not invent IDs
+  or replace missing monetary amounts with zero.
+- 15 blank fields at the six-table SQL grain are explained in
+  reports/data_quality/member2_null_audit.csv. Original source records and
+  issue reasons are retained in data/quarantine/member2_source_issues.csv.
+- This package has been tested against the supplied starter data, not a
+  changed production dataset or the teammate's live MySQL loader.

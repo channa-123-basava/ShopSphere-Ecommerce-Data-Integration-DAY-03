@@ -1,0 +1,13 @@
+# Preserve exact byte checksums for immutable raw & reference datasets
+data/raw/*.csv -text
+data/reference/*.csv -text
+data/MANIFEST.json -text
+
+# Keep generated CSVs, Python, and SQL files consistent with LF
+*.py text eol=lf
+*.sql text eol=lf
+*.md text eol=lf
+data/processed/*.csv text eol=lf
+data/cleaned/*.csv text eol=lf
+data/quarantine/*.csv text eol=lf
+reports/**/*.csv text eol=lf

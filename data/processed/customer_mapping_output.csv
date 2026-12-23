@@ -1,0 +1,27 @@
+source_customer_id,canonical_customer_id,customer_name_raw,normalized_mobile,normalized_email,match_rule,confidence,is_alias_merged,mapping_status
+C001,C001,Aarav Sharma,9876510001,aarav.sharma@example.com,self,1.00,false,matched
+C002,C002,Diya Reddy,9876510002,diya.reddy@example.com,self,1.00,false,matched
+C003,C003,Ishaan Patel,9876510003,ishaan.patel@example.com,self,1.00,false,matched
+C004,C004,Meera Iyer,9876510004,meera.iyer@example.com,self,1.00,false,matched
+C005,C005,Kabir Khan,9876510005,kabir.khan@example.com,self,1.00,false,matched
+C006,C006,Anaya Nair,9876510006,anaya.nair@example.com,self,1.00,false,matched
+C007,C007,Rohan Rao,9876510007,rohan.rao@example.com,self,1.00,false,matched
+C008,C008,Sana Das,9876510008,sana.das@example.com,self,1.00,false,matched
+C009,C009,Vihaan Gupta,9876510009,vihaan.gupta@example.com,self,1.00,false,matched
+C010,C010,Ira Singh,9876510010,ira.singh@example.com,self,1.00,false,matched
+C011,C011,Arjun Menon,9876510011,arjun.menon@example.com,self,1.00,false,matched
+C012,C012,Kavya Kapoor,9876510012,,self,1.00,false,matched
+C013,C013,Reyansh Joshi,9876510013,reyansh.joshi@example.com,self,1.00,false,matched
+C014,C014,Myra Verma,9876510014,myra.verma@example.com,self,1.00,false,matched
+C015,C015,Aditya Naidu,9876510015,aditya.naidu@example.com,self,1.00,false,matched
+C016,C016,Aadhya Bose,9876510016,aadhya.bose@example.com,self,1.00,false,matched
+C017,C017,Dev Mehta,9876510017,dev.mehta@example.com,self,1.00,false,matched
+C018,C018,Tara Pillai,9876510018,tara.pillai@example.com,self,1.00,false,matched
+C019,C019,Neil Jain,9876510019,neil.jain@example.com,self,1.00,false,matched
+C020,C020,Kiara Shetty,9876510020,kiara.shetty@example.com,self,1.00,false,matched
+C021,C021,Rahul Mishra,9876510021,rahul.mishra@example.com,self,1.00,false,matched
+C022,C022,Nisha Kulkarni,9876510022,nisha.kulkarni@example.com,self,1.00,false,matched
+C023,C023,Kunal Saxena,9876510023,kunal.saxena@example.com,self,1.00,false,matched
+C024,C024,Pooja Chopra,9876510024,pooja.chopra@example.com,self,1.00,false,matched
+C025,C025,Varun Bhat,9876510025,varun.bhat@example.com,self,1.00,false,matched
+C026,C003,ISHAAN PATEL,9876510003,c003.patel@example.com,verified_normalised_email_and_mobile_alias,1.00,true,matched
