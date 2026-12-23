@@ -44,6 +44,7 @@
 | Pytest — Database Integration | `tests/test_database.py` | **PASS** — `5/5` passed (incl. FK/CHECK rollback & Docker restart persistence) | [Screenshot 06](output_screenshots/06_pytest_member4_and_acceptance.png) |
 | Pytest — Challenge Acceptance Tests | `tests/test_acceptance.py` (Tests 1–7) | **PASS** — `7/7` passed (`12 passed in 4.80s` combined) | [Screenshot 06](output_screenshots/06_pytest_member4_and_acceptance.png) |
 | EER Schema Diagram | Reverse-engineered live `INFORMATION_SCHEMA` | **PASS** — 6 core tables & 5 FK relationships documented | [Screenshot 07](output_screenshots/07_eer_schema_diagram.png) |
+| Power BI Executive Overview | Live Power BI Desktop (`.pbip`) | **PASS** — Populated dashboard matches MySQL KPIs (`70`, `₹706.85K`, `₹723.56K`, `₹10.10K`, `25`, `30`) | [Screenshot 08](output_screenshots/08_powerbi_executive_overview_live.png) |
 
 ---
 
@@ -211,6 +212,13 @@ python -m pytest tests/test_database.py tests/test_acceptance.py -v --tb=short
 [Open on GitHub](https://github.com/channa-123-basava/ShopSphere-Ecommerce-Data-Integration-DAY-03/blob/main/documentation/member4/output_screenshots/07_eer_schema_diagram.png)
 
 ![ShopSphere EER Schema Diagram](output_screenshots/07_eer_schema_diagram.png)
+
+### 08 — Live Power BI Desktop Executive Overview Dashboard
+[Open on GitHub](https://github.com/channa-123-basava/ShopSphere-Ecommerce-Data-Integration-DAY-03/blob/main/documentation/member4/output_screenshots/08_powerbi_executive_overview_live.png)
+
+![Live Power BI Desktop Executive Overview Dashboard](output_screenshots/08_powerbi_executive_overview_live.png)
+
+> Uploaded from Power BI Desktop showing live populated visuals matching `ShopSphere_Ecommerce_DB` metrics (`Total Orders: 70`, `Gross Order Value: ₹706.85K`, `Successful Payment Amount: ₹723.56K`, `Average Order Value: ₹10.10K`, `Unique Customers: 25`, `Reconciliation Issue Count: 30`), all 10 Star Schema views + `_Measures`, and all 5+1 report tabs. Note: the top banner indicates pending query changes in the desktop session at capture time.
 
 ---
 

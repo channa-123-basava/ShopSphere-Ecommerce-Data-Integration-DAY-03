@@ -1,18 +1,18 @@
 <div align="center">
 
-<img src="docs/images/shopsphere_hero_banner.png" alt="ShopSphere Unified E-Commerce Data Integration & BI Platform" width="100%" />
+# ShopSphere — E-Commerce Data Integration & BI Platform
 
-<br />
+**Unified Multi-Source ETL • MySQL 8.0 Warehouse • 6-Scenario Reconciliation • Power BI Star Schema**
 
-[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
-[![MySQL 8.0](https://img.shields.io/badge/MySQL-8.0.46-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](docker-compose.yml)
-[![Docker Compose](https://img.shields.io/badge/Docker-Compose%20v2-2496ED?style=for-the-badge&logo=docker&logoColor=white)](docker-compose.yml)
-[![Power BI PBIP](https://img.shields.io/badge/Power%20BI-PBIP%20%2F%20TMDL-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](dashboard/powerbi/ShopSphere_Executive_Dashboard.pbip)
-[![Pipeline](https://img.shields.io/badge/Pipeline-21%2F21%20PASS-16A34A?style=for-the-badge)](reports/pipeline_execution_summary.md)
-[![Pytest](https://img.shields.io/badge/Pytest-27%2F27%20PASS-0D9488?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
-[![DB Checks](https://img.shields.io/badge/DB%20Checks-38%2F38%20PASS-0284C7?style=for-the-badge)](reports/database/database_validation_report.md)
-[![DAX Parity](https://img.shields.io/badge/DAX--SQL%20Parity-23%2F23%20PASS-7C3AED?style=for-the-badge)](reports/dashboard/dax_sql_reconciliation.csv)
-[![Testing Report](https://img.shields.io/badge/Member%204-Testing%20Report-0F766E?style=for-the-badge)](documentation/member4/TESTING_REPORT.md)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)](requirements.txt)
+[![MySQL 8.0](https://img.shields.io/badge/MySQL-8.0.46-4479A1?style=flat-square&logo=mysql&logoColor=white)](docker-compose.yml)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose%20v2-2496ED?style=flat-square&logo=docker&logoColor=white)](docker-compose.yml)
+[![Power BI PBIP](https://img.shields.io/badge/Power%20BI-PBIP%20%2F%20TMDL-F2C811?style=flat-square&logo=powerbi&logoColor=black)](dashboard/powerbi/ShopSphere_Executive_Dashboard.pbip)
+[![Pipeline](https://img.shields.io/badge/Pipeline-21%2F21%20PASS-16A34A?style=flat-square)](reports/pipeline_execution_summary.md)
+[![Pytest](https://img.shields.io/badge/Pytest-27%2F27%20PASS-0D9488?style=flat-square&logo=pytest&logoColor=white)](tests/)
+[![DB Checks](https://img.shields.io/badge/DB%20Checks-38%2F38%20PASS-0284C7?style=flat-square)](reports/database/database_validation_report.md)
+[![DAX Parity](https://img.shields.io/badge/DAX--SQL%20Parity-23%2F23%20PASS-7C3AED?style=flat-square)](reports/dashboard/dax_sql_reconciliation.csv)
+[![Testing Report](https://img.shields.io/badge/Member%204-Testing%20Report-0F766E?style=flat-square)](documentation/member4/TESTING_REPORT.md)
 
 **Day 03 E-Commerce Data Integration Hackathon — Complete End-to-End Platform (Members 1–5)**
 
@@ -48,8 +48,6 @@
 
 ## System Architecture
 
-![ShopSphere End-to-End 21-Step Data Integration Architecture](docs/architecture_diagram.png)
-
 ### Logical Pipeline Flow
 
 ```mermaid
@@ -81,8 +79,6 @@ flowchart LR
 ---
 
 ## Database ER & Power BI Star Schema
-
-![ShopSphere Database ER Schema & Power BI Anti-Fan-Out Star Schema](docs/images/er_and_star_schema.png)
 
 ### Core MySQL 8.0 Relational Tables (`ShopSphere_Ecommerce_DB`)
 
@@ -119,8 +115,6 @@ To eliminate row multiplication across items, payments, and deliveries, the BI l
 
 ## Data Quality, Cleaning & Quarantine
 
-![ShopSphere Data Quality, Cleaning & Quarantine Pipeline](docs/images/data_lineage_quality.png)
-
 ### Raw → Cleaned → Quarantine Reconciliation (`Variance = 0`)
 
 | Dataset | Raw Rows | Clean Rows | Removed / Merged | Nullified Field Rejects | Quarantine Entries | Variance |
@@ -146,8 +140,6 @@ To eliminate row multiplication across items, payments, and deliveries, the BI l
 ---
 
 ## Business Intelligence & 6-Scenario Reconciliation
-
-![ShopSphere Verified Business Intelligence & 6-Scenario Reconciliation Snapshot](docs/images/analytics_reconciliation_overview.png)
 
 ### Channel, Monthly & Payment Performance Highlights
 
@@ -187,7 +179,11 @@ To eliminate row multiplication across items, payments, and deliveries, the BI l
 
 ## Power BI Executive Dashboard
 
-![Power BI Executive Dashboard — 5+1 Page Architecture Blueprint](docs/images/powerbi_dashboard_blueprint.png)
+**Live Power BI Desktop Screenshot (`1. Executive Overview` — populated with ShopSphere metrics):**
+
+![Power BI Executive Overview — Live Populated Dashboard](documentation/member4/output_screenshots/08_powerbi_executive_overview_live.png)
+
+> KPI cards match the live MySQL warehouse (`Total Orders: 70`, `Gross Order Value: ₹706.85K`, `Successful Payment Amount: ₹723.56K`, `Average Order Value: ₹10.10K`, `Unique Customers: 25`, `Reconciliation Issue Count: 30`). Note: the top banner indicates pending query changes in the desktop session at capture time.
 
 **Project File:** [`dashboard/powerbi/ShopSphere_Executive_Dashboard.pbip`](dashboard/powerbi/ShopSphere_Executive_Dashboard.pbip) (Maintainable `.pbip` + TMDL Semantic Model + PBIR Report + Custom Theme)
 
@@ -204,18 +200,12 @@ To eliminate row multiplication across items, payments, and deliveries, the BI l
 - **Enterprise Color Palette (`ShopSphere_Enterprise_Theme.json`):** Navy `#0B1F3A` • Teal `#0D9488` • Success `#16A34A` • Amber `#D97706` • Critical `#DC2626` • Canvas `#F4F6FA`.
 
 <details>
-<summary><b>View Authentic Power BI Desktop & Live MySQL Verification Screenshots</b></summary>
+<summary><b>Additional Screenshot & Parity References</b></summary>
 
-<br />
-
-**Power BI Desktop (`.pbip` loaded cleanly with all 10 Star Schema views, `_Measures`, and 5+1 pages):**
-
-![Power BI Desktop PBIP Open](docs/screenshots/member5/powerbi_pbip_open.png)
-
-> [!NOTE]
-> **Why cards show `(Blank)` in this screenshot:** Oracle **MySQL Connector/NET** is not currently installed on the build host (installation requires Windows Administrator rights). Once installed, enter your `.env` `DB_USER` and `DB_PASSWORD` in Power BI Desktop's credential prompt and click **Refresh** to populate all 10 live views from `127.0.0.1:3308`. Automated live MySQL parity is continuously verified (`23/23 PASS`) in [`reports/dashboard/dax_sql_reconciliation.csv`](reports/dashboard/dax_sql_reconciliation.csv) and [`docs/screenshots/member5/live_mysql_analytics_summary.png`](docs/screenshots/member5/live_mysql_analytics_summary.png).
-
-**Additional Member 2 Execution Evidence:** [`01_github_branch_setup.png`](docs/screenshots/member2/01_github_branch_setup.png) • [`02_starter_data_verification.png`](docs/screenshots/member2/02_starter_data_verification.png) • [`03_integration_and_quality_results.png`](docs/screenshots/member2/03_integration_and_quality_results.png) • [`04_acceptance_tests.png`](docs/screenshots/member2/04_acceptance_tests.png) • [`05_processed_datasets.png`](docs/screenshots/member2/05_processed_datasets.png)
+- **Earlier PBIP Build-Host Snapshot (pre-connector refresh):** [`docs/screenshots/member5/powerbi_pbip_open.png`](docs/screenshots/member5/powerbi_pbip_open.png)
+- **Live MySQL vs DAX Parity CSV (`23/23 PASS`):** [`reports/dashboard/dax_sql_reconciliation.csv`](reports/dashboard/dax_sql_reconciliation.csv)
+- **Live MySQL Analytics Verification Summary:** [`docs/screenshots/member5/live_mysql_analytics_summary.png`](docs/screenshots/member5/live_mysql_analytics_summary.png)
+- **Member 2 Execution Evidence:** [`01_github_branch_setup.png`](docs/screenshots/member2/01_github_branch_setup.png) • [`02_starter_data_verification.png`](docs/screenshots/member2/02_starter_data_verification.png) • [`03_integration_and_quality_results.png`](docs/screenshots/member2/03_integration_and_quality_results.png) • [`04_acceptance_tests.png`](docs/screenshots/member2/04_acceptance_tests.png) • [`05_processed_datasets.png`](docs/screenshots/member2/05_processed_datasets.png)
 
 </details>
 
@@ -230,11 +220,11 @@ All live MySQL `8.0.46` database verification captures (`127.0.0.1:3308`) and au
 - **Testing Report & Full Evidence Index:** [`TESTING_REPORT.md`](documentation/member4/TESTING_REPORT.md) (`38/38` DB checks PASS • `12/12` `pytest` DB & acceptance tests PASS in `4.80s` • captured `2026-12-23 11:57:18 UTC`)
 
 <details>
-<summary><b>View All 7 Live Member 4 Output Screenshots (Docker, Schema, FKs, Counts, 38 Checks, Pytest & EER Diagram)</b></summary>
+<summary><b>Output Screenshots Index (8 Files in <code>documentation/member4/output_screenshots/</code>)</b></summary>
 
 <br />
 
-| # | Evidence Screenshot | Verified Scope |
+| # | Output Screenshot | Verified Scope |
 |---:|---|---|
 | **01** | [`01_docker_mysql_status.png`](documentation/member4/output_screenshots/01_docker_mysql_status.png) | `docker ps`, `docker inspect shopsphere-mysql` (`healthy`), MySQL `8.0.46`, `ShopSphere_Staging` (`7` tables) |
 | **02** | [`02_schema_tables_and_views.png`](documentation/member4/output_screenshots/02_schema_tables_and_views.png) | `SHOW FULL TABLES` (`32` objects: `6` core base tables + `11` `vw_bi_*` + `15` `vw_report_*` views) |
@@ -243,10 +233,7 @@ All live MySQL `8.0.46` database verification captures (`127.0.0.1:3308`) and au
 | **05** | [`05_database_validation_38_checks.png`](documentation/member4/output_screenshots/05_database_validation_38_checks.png) | Complete `38/38 PASS` database validation checklist |
 | **06** | [`06_pytest_member4_and_acceptance.png`](documentation/member4/output_screenshots/06_pytest_member4_and_acceptance.png) | Live `pytest tests/test_database.py tests/test_acceptance.py -v` (`12 passed in 4.80s`) |
 | **07** | [`07_eer_schema_diagram.png`](documentation/member4/output_screenshots/07_eer_schema_diagram.png) | Reverse-engineered EER schema diagram from live `INFORMATION_SCHEMA` metadata |
-
-![ShopSphere Reverse-Engineered EER Diagram](documentation/member4/output_screenshots/07_eer_schema_diagram.png)
-
-![ShopSphere Live Pytest Member 4 and Acceptance Results](documentation/member4/output_screenshots/06_pytest_member4_and_acceptance.png)
+| **08** | [`08_powerbi_executive_overview_live.png`](documentation/member4/output_screenshots/08_powerbi_executive_overview_live.png) | Real Power BI Desktop Executive Overview dashboard (`70` orders, `₹706.85K`, `₹723.56K`, `30` recon issues) |
 
 </details>
 
@@ -370,8 +357,8 @@ python src/analytics/validate_bi_model.py
 │   ├── quarantine/            # Rejected rows, duplicates, aliases & raw JSON payload audits (17 anomalies)
 │   └── MANIFEST.json          # SHA-256 checksums & expected row counts for starter data
 ├── docs/
-│   ├── images/                # High-DPI README visuals (hero banner, ER/Star Schema, DQ funnel, BI/Recon, PBI blueprint)
-│   ├── architecture_diagram.png # End-to-end 21-step system architecture diagram
+│   ├── images/                # Additional team diagram assets (kept in repo, unembedded for clean README)
+│   ├── architecture_diagram.png # Supplemental architecture diagram asset
 │   ├── architecture.md        # System architecture, lineage & ER overview
 │   ├── data_mapping.md        # Website/Mobile integration specification
 │   ├── database_design.md     # MySQL 8.0 schema, indexes, constraints & hash-upsert design
@@ -383,7 +370,7 @@ python src/analytics/validate_bi_model.py
 │   ├── screenshots/           # Authentic Member 2 & Member 5 execution screenshots
 │   └── contributions/         # Individual contribution reports (Members 1–5)
 ├── documentation/
-│   └── member4/               # Member 4 .docx/.pdf reports, TESTING_REPORT.md & 7 live output screenshots
+│   └── member4/               # Member 4 .docx/.pdf reports, TESTING_REPORT.md & 8 output screenshots
 ├── img/                       # Supplemental architecture diagram visual
 ├── logs/                      # Pipeline execution logs (pipeline_run.log)
 ├── reports/
