@@ -1,0 +1,39 @@
+dataset_name,column_name,raw_pandas_dtype,inferred_semantic_type,total_rows,non_blank_count,unique_trimmed_count,invalid_or_placeholder_count,leading_trailing_whitespace_count,patterns_or_distinct_values,sample_values
+website_orders,website_order_id,str,identifier,41,41,40,0,0,,WEB1001|WEB1002|WEB1003
+website_orders,customer_id,str,identifier,41,41,27,0,0,,C001|C002|C003
+website_orders,product_id,str,identifier,41,41,5,0,0,,PROD103|PROD106|PROD109
+website_orders,order_date,str,date,41,41,40,0,0,DD-MM-YYYY|DD-Mon-YYYY|DD/MM/YYYY|YYYY-MM-DD,07/01/2026|09-Jan-2026|11-01-2026
+website_orders,quantity,str,integer,41,41,3,0,0,,2|3|1
+website_orders,unit_price,str,decimal_currency,41,41,5,1,0,,2999.00|2499.00|699.00
+website_orders,order_status,str,categorical_status,41,41,10,0,0,CANCELLED|Cancelled|Confirmed|DELIVERED|Delivered|PROCESSING|Returned|Shipped|cancelled|placed,Confirmed|PROCESSING|Shipped
+mobile_orders,mobile_order_id,str,identifier,31,31,30,0,0,,MOB2001|MOB2002|MOB2003
+mobile_orders,customer_mobile,str,phone_number,31,31,29,0,0,10_digit_plain|hyphenated|prefixed_91,98765-10009|9876510010|9876510011
+mobile_orders,item_code,str,identifier,31,31,13,0,0,,ITEM507|ITEM512|ITEM505
+mobile_orders,purchase_date,str,date,31,31,30,0,0,DD-MM-YYYY|DD-Mon-YYYY|DD/MM/YYYY|YYYY-MM-DD,08-Jan-2026|11-01-2026|2026-01-14
+mobile_orders,item_quantity,str,integer,31,31,4,0,0,,2|3|4
+mobile_orders,selling_price,str,decimal_currency,31,31,13,1,0,,3499.00|3999.00|8999.00
+mobile_orders,status,str,categorical_status,31,31,7,0,0,Cancelled|Delivered|IN TRANSIT|Pending|Processing|confirmed|returned,confirmed|Processing|IN TRANSIT
+customers,customer_id,str,identifier,26,26,26,0,0,,C001|C002|C003
+customers,customer_name,str,string,26,26,26,0,1,,Aarav Sharma|Diya Reddy|Ishaan Patel
+customers,email,str,email,26,25,25,0,2,,aarav.sharma@example.com|diya.reddy@example.com|ISHAAN.PATEL@EXAMPLE.COM
+customers,mobile_number,str,phone_number,26,26,26,0,0,10_digit_plain|prefixed_91,9876510001|9876510002|9876510003
+customers,city,str,string,26,25,15,0,2,,Bengaluru|Hyderabad|Chennai
+customers,registration_date,str,date,26,26,25,0,0,DD-MM-YYYY|DD-Mon-YYYY|DD/MM/YYYY|YYYY-MM-DD,14/01/2024|27-Jan-2024|09-02-2024
+products,product_id,str,identifier,12,12,12,0,0,,PROD101|PROD102|PROD103
+products,product_name,str,string,12,12,12,0,0,,Nova X Smartphone|WorkPro Laptop|Pulse Wireless Headphones
+products,category,str,string,12,12,7,0,0,,Electronics|Electronics|Electronics
+products,brand,str,string,12,12,12,0,0,,NovaTech|WorkPro|Pulse
+products,unit_price,str,decimal_currency,12,12,12,0,0,,24999.00|58999.00|2999.00
+products,stock_quantity,str,integer,12,12,12,1,0,,6|4|9
+payments,payment_id,str,identifier,70,70,69,0,0,,PAY0001|PAY0002|PAY0003
+payments,order_reference,str,identifier,70,70,69,0,0,,WEB1001|WEB1002|WEB1003
+payments,payment_date,str,date,70,70,67,0,0,DD-MM-YYYY|DD-Mon-YYYY|DD/MM/YYYY|YYYY-MM-DD,08/01/2026|10-Jan-2026|12-01-2026
+payments,payment_method,str,string,70,70,5,0,0,,Card|Net Banking|Wallet
+payments,payment_amount,str,decimal_currency,70,70,26,1,0,,5998.00|7497.00|699.00
+payments,payment_status,str,categorical_status,70,70,6,0,1,Failed|Pending|Refunded|SUCCESS|Successful|successful,Successful|Successful|Successful
+deliveries,delivery_id,str,identifier,69,69,69,0,0,,DEL0001|DEL0002|DEL0003
+deliveries,order_reference,str,identifier,69,69,69,0,0,,WEB1001|WEB1002|WEB1003
+deliveries,courier_partner,str,string,69,69,4,0,0,,Delhivery|Ecom Express|DTDC
+deliveries,dispatch_date,str,date,69,69,67,0,0,DD-MM-YYYY|DD-Mon-YYYY|DD/MM/YYYY|YYYY-MM-DD,08/01/2026|10-Jan-2026|12-01-2026
+deliveries,delivery_date,str,date,69,69,67,0,0,DD-MM-YYYY|DD-Mon-YYYY|DD/MM/YYYY|YYYY-MM-DD,10-Jan-2026|12-01-2026|2026-01-14
+deliveries,delivery_status,str,categorical_status,69,69,6,0,0,DELIVERED|Delivered|Dispatched|In Transit|Pending|Returned,Delivered|Delivered|Delivered
