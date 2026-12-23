@@ -12,10 +12,11 @@
 [![Pytest](https://img.shields.io/badge/Pytest-27%2F27%20PASS-0D9488?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
 [![DB Checks](https://img.shields.io/badge/DB%20Checks-38%2F38%20PASS-0284C7?style=for-the-badge)](reports/database/database_validation_report.md)
 [![DAX Parity](https://img.shields.io/badge/DAX--SQL%20Parity-23%2F23%20PASS-7C3AED?style=for-the-badge)](reports/dashboard/dax_sql_reconciliation.csv)
+[![Testing Report](https://img.shields.io/badge/Member%204-Testing%20Report-0F766E?style=for-the-badge)](documentation/member4/TESTING_REPORT.md)
 
 **Day 03 E-Commerce Data Integration Hackathon — Complete End-to-End Platform (Members 1–5)**
 
-[Overview](#executive-overview) • [Architecture](#system-architecture) • [Database & Star Schema](#database-er--power-bi-star-schema) • [Data Quality](#data-quality-cleaning--quarantine) • [Analytics & Reconciliation](#business-intelligence--6-scenario-reconciliation) • [Power BI](#power-bi-executive-dashboard) • [Quickstart](#quickstart--single-command-execution) • [Docs](#documentation--team-contributions)
+[Overview](#executive-overview) • [Architecture](#system-architecture) • [Database & Star Schema](#database-er--power-bi-star-schema) • [Data Quality](#data-quality-cleaning--quarantine) • [Analytics & Reconciliation](#business-intelligence--6-scenario-reconciliation) • [Power BI](#power-bi-executive-dashboard) • [Evidence](#member-4-database-verification--output-evidence) • [Quickstart](#quickstart--single-command-execution) • [Docs](#documentation--team-contributions)
 
 </div>
 
@@ -37,7 +38,7 @@
 | **Average Order Value (AOV)** | `₹10,097.87` | Mobile `₹16,870.97` vs Website `₹5,018.05` |
 | **Unique / Repeat Customers** | `25` / `24` | `96.0%` repeat rate among known customers (`C026 → C003` merged) |
 | **Reconciliation Issues** | `30` instances | Across `17` distinct affected orders (+ `1` orphan payment `PAY9999`) |
-| **Warehouse & BI Views** | `6` tables • `26` views | `6` core 3NF tables + `16` analytics views + `10` Star Schema BI views |
+| **Warehouse & BI Views** | `6` tables • `26` views | `6` core 3NF tables + `10` Star Schema BI views + `1` financials helper + `15` report views |
 | **Automated Verification** | `100%` PASS | `21/21` pipeline • `27/27` pytest • `24/24` M2 • `38/38` DB • `23/23` SQL–DAX |
 
 > [!TIP]
@@ -220,6 +221,37 @@ To eliminate row multiplication across items, payments, and deliveries, the BI l
 
 ---
 
+## Member 4 Database Verification & Output Evidence
+
+All live MySQL `8.0.46` database verification captures (`127.0.0.1:3308`) and automated test outputs are archived in [`documentation/member4/`](documentation/member4/):
+
+- **Word Implementation Report:** [`ShopSphere_Member4_SQL_Database_Documentation.docx`](documentation/member4/ShopSphere_Member4_SQL_Database_Documentation.docx)
+- **PDF Implementation Report:** [`ShopSphere_Member4_SQL_Database_siddiq_report.pdf`](documentation/member4/ShopSphere_Member4_SQL_Database_siddiq_report.pdf)
+- **Testing Report & Full Evidence Index:** [`TESTING_REPORT.md`](documentation/member4/TESTING_REPORT.md) (`38/38` DB checks PASS • `12/12` `pytest` DB & acceptance tests PASS in `4.80s` • captured `2026-12-23 11:57:18 UTC`)
+
+<details>
+<summary><b>View All 7 Live Member 4 Output Screenshots (Docker, Schema, FKs, Counts, 38 Checks, Pytest & EER Diagram)</b></summary>
+
+<br />
+
+| # | Evidence Screenshot | Verified Scope |
+|---:|---|---|
+| **01** | [`01_docker_mysql_status.png`](documentation/member4/output_screenshots/01_docker_mysql_status.png) | `docker ps`, `docker inspect shopsphere-mysql` (`healthy`), MySQL `8.0.46`, `ShopSphere_Staging` (`7` tables) |
+| **02** | [`02_schema_tables_and_views.png`](documentation/member4/output_screenshots/02_schema_tables_and_views.png) | `SHOW FULL TABLES` (`32` objects: `6` core base tables + `11` `vw_bi_*` + `15` `vw_report_*` views) |
+| **03** | [`03_foreign_keys_and_indexes.png`](documentation/member4/output_screenshots/03_foreign_keys_and_indexes.png) | `6` PKs, `1` composite UNIQUE, `5` FKs, `11` CHECKs, `27` indexes, `0` FK / duplicate violations |
+| **04** | [`04_record_counts_and_amounts.png`](documentation/member4/output_screenshots/04_record_counts_and_amounts.png) | Row counts (`25/12/70/70/69/69`), source split (`40/30`), amount checks, `etl_batch_audit` idempotency |
+| **05** | [`05_database_validation_38_checks.png`](documentation/member4/output_screenshots/05_database_validation_38_checks.png) | Complete `38/38 PASS` database validation checklist |
+| **06** | [`06_pytest_member4_and_acceptance.png`](documentation/member4/output_screenshots/06_pytest_member4_and_acceptance.png) | Live `pytest tests/test_database.py tests/test_acceptance.py -v` (`12 passed in 4.80s`) |
+| **07** | [`07_eer_schema_diagram.png`](documentation/member4/output_screenshots/07_eer_schema_diagram.png) | Reverse-engineered EER schema diagram from live `INFORMATION_SCHEMA` metadata |
+
+![ShopSphere Reverse-Engineered EER Diagram](documentation/member4/output_screenshots/07_eer_schema_diagram.png)
+
+![ShopSphere Live Pytest Member 4 and Acceptance Results](documentation/member4/output_screenshots/06_pytest_member4_and_acceptance.png)
+
+</details>
+
+---
+
 ## Verified Local Environment & MySQL Port Configuration
 
 - **Database Engine:** MySQL `8.0.46` (`mysql:8.0` Docker container `shopsphere-mysql`)
@@ -237,8 +269,11 @@ To eliminate row multiplication across items, payments, and deliveries, the BI l
 - **Docker Desktop / Engine** with Docker Compose v2+
 - **Power BI Desktop** (`2.161.851.0` verified; **MySQL Connector/NET** required on Windows host for live MySQL refresh inside Power BI Desktop)
 
-### 2. Configure Environment & Dependencies
+### 2. Clone, Configure Environment & Dependencies
 ```powershell
+git clone https://github.com/channa-123-basava/ShopSphere-Ecommerce-Data-Integration-DAY-03.git
+cd ShopSphere-Ecommerce-Data-Integration-DAY-03
+
 pip install -r requirements.txt
 Copy-Item .env.example .env
 # Edit .env with your local database credentials (MYSQL_HOST_PORT=3308)
@@ -308,6 +343,17 @@ python src/analytics/validate_bi_model.py
 | `src/analytics/validate_bi_model.py` | 10 Star Schema views & live MySQL vs DAX formula reconciliation | **`23 / 23 PASS`** |
 | `scripts/verify_starter_data.py` | Raw & reference CSV row counts & SHA-256 checksums | **`10 / 10 PASS`** |
 
+<details>
+<summary><b>Troubleshooting & Common Setup Notes</b></summary>
+
+- **Port `3308` vs `3306` / `3307`:** Ensure `.env` sets `MYSQL_HOST_PORT=3308` so `shopsphere-mysql` does not collide with local Windows `MySQL80` (`3306`) or other containers (`3307`).
+- **`Database credentials not found`:** Copy `.env.example` to `.env` and populate `DB_PASSWORD` / `MYSQL_ROOT_PASSWORD` (never commit `.env`).
+- **`mysql` command not recognized in PowerShell:** Use **MySQL Workbench** connected to `127.0.0.1:3308`, or execute SQL inside the container via `docker exec -i shopsphere-mysql mysql -u root -p`.
+- **Power BI shows `(Blank)` visuals:** Install Oracle **MySQL Connector/NET** (requires Windows Administrator rights), enter `.env` credentials in Power BI Desktop, and click **Refresh**.
+- **Windows NTFS case sensitivity:** Canonical pipeline assets live under lowercase `data/`, `reports/`, and `sql/`. Supplemental team submission folders (`Data/`, `Reports/`, `SQL/`, `Python/`) are tracked separately in Git — keep commits scoped to avoid accidental case collisions on Windows.
+
+</details>
+
 ---
 
 ## Repository Structure
@@ -336,20 +382,25 @@ python src/analytics/validate_bi_model.py
 │   ├── final_project_documentation.md # Complete 18-section client handover documentation
 │   ├── screenshots/           # Authentic Member 2 & Member 5 execution screenshots
 │   └── contributions/         # Individual contribution reports (Members 1–5)
+├── documentation/
+│   └── member4/               # Member 4 .docx/.pdf reports, TESTING_REPORT.md & 7 live output screenshots
+├── img/                       # Supplemental architecture diagram visual
 ├── logs/                      # Pipeline execution logs (pipeline_run.log)
 ├── reports/
 │   ├── final_audit_report.md  # Pre-development Git, code & live DB audit
 │   ├── pipeline_execution_summary.md # Latest 21-step execution summary
-│   ├── profiling/             # Member 1 CSV & TXT profiling reports (6 files)
+│   ├── profiling/             # Member 1 CSV, TXT, Excel/HTML & Markdown profiling reports (16 files)
 │   ├── data_quality/          # Member 3 cleaning summary, rejected records & quality report
 │   ├── database/              # Member 4 load audit, 38-check validation & 16 KPI query outputs
 │   ├── business/              # Member 5 business intelligence CSV reports (18 files) + summary
 │   ├── reconciliation/        # Member 5 reconciliation summary, details & 6 scenario CSVs (8 CSVs + MD)
 │   └── dashboard/             # 10 Star Schema view CSV exports & 23-row DAX–SQL parity audit
 ├── scripts/                   # verify_starter_data.py
-├── sql/                       # 19 SQL scripts (schema_contract, schema/, load/, validation/, analytics/, reconciliation/, bi/)
+├── sql/                       # 19 canonical SQL scripts (schema_contract, schema/, load/, validation/, analytics/, reconciliation/, bi/)
 ├── src/                       # Modular Python packages (profiling, integration, cleaning, database, analytics, reconciliation)
 ├── tests/                     # 8 pytest modules (27 test functions)
+├── Data/, Python/, Reports/, SQL/ # Supplemental SQL & reconciliation team submission folders (3 SQL files, 6 Python loaders, PDF reports)
+├── Yedoti Premchand_Contribution Report.pdf # Supplemental individual PDF contribution report
 ├── .env.example               # Environment configuration template (MYSQL_HOST_PORT=3308)
 ├── docker-compose.yml         # MySQL 8.0 container with persistent volume & 127.0.0.1:3308 binding
 ├── requirements.txt           # Python dependencies
@@ -362,18 +413,19 @@ python src/analytics/validate_bi_model.py
 
 ### Technical Documentation Index
 - [Architecture Overview](docs/architecture.md) • [Source Data Profile](docs/source_data_profile.md) • [Data Mapping Spec](docs/data_mapping.md)
-- [MySQL 8.0 Database Design](docs/database_design.md) • [Power BI Star Schema Model](docs/powerbi_data_model.md) • [Power BI Dashboard Guide](docs/dashboard_guide.md)
+- [MySQL 8.0 Database Design](docs/database_design.md) • [Member 4 Testing Report](documentation/member4/TESTING_REPORT.md) • [Power BI Star Schema Model](docs/powerbi_data_model.md) • [Power BI Dashboard Guide](docs/dashboard_guide.md)
 - [DAX Measures Reference](dashboard/powerbi/DAX_Measures.md) • [DAX–SQL Parity Summary](docs/dax_measures.md) • [Final Client Handover (18 Sections)](docs/final_project_documentation.md)
 - [Pre-Development Audit Report](reports/final_audit_report.md) • [Business Analytics Report](reports/business/business_analytics_report.md) • [Order Reconciliation Report](reports/reconciliation/reconciliation_report.md)
 
 ### Individual Member Contribution Reports
-| Member | Role & Ownership | Contribution Report |
-|---|---|---|
-| **Member 1** | Source Data Discovery & Profiling | [member1_contribution_report.md](docs/contributions/member1_contribution_report.md) |
-| **Member 2** | Cross-Channel Order Integration & Mapping | [member2_contribution_report.md](docs/contributions/member2_contribution_report.md) |
-| **Member 3** | Data Cleaning, Standardization & Quarantine | [member3_contribution_report.md](docs/contributions/member3_contribution_report.md) |
-| **Member 4** | MySQL 8.0 Warehouse, Hash-Upsert ETL & Core KPIs | [member4_contribution_report.md](docs/contributions/member4_contribution_report.md) |
-| **Member 5** | Business Analytics, Reconciliation Engine & Power BI | [member5_contribution_report.md](docs/contributions/member5_contribution_report.md) |
+| Member | Contributor | Role & Ownership | Contribution Report & Evidence |
+|---|---|---|---|
+| **Member 1** | Channabasava | Source Data Discovery & Profiling | [member1_contribution_report.md](docs/contributions/member1_contribution_report.md) • [Handover](reports/profiling/Member_1_Handover.md) • [Testing](reports/profiling/Testing_and_Errors.md) |
+| **Member 2** | Nimmanapalli Ukesh Reddy | Cross-Channel Order Integration & Mapping | [member2_contribution_report.md](docs/contributions/member2_contribution_report.md) • [Mapping Spec](docs/data_mapping.md) |
+| **Member 3** | Member 3 | Data Cleaning, Standardization & Quarantine | [member3_contribution_report.md](docs/contributions/member3_contribution_report.md) • [DQ Report](reports/data_quality/data_quality_report.md) |
+| **Member 4** | Mohammad Siddiq Shaik | MySQL 8.0 Warehouse, Hash-Upsert ETL, Core KPIs & GitHub Coord. | [member4_contribution_report.md](docs/contributions/member4_contribution_report.md) • [DOCX](documentation/member4/ShopSphere_Member4_SQL_Database_Documentation.docx) • [PDF](documentation/member4/ShopSphere_Member4_SQL_Database_siddiq_report.pdf) • [Testing Report](documentation/member4/TESTING_REPORT.md) |
+| **Member 5** | Member 5 | Business Analytics, Reconciliation Engine & Power BI | [member5_contribution_report.md](docs/contributions/member5_contribution_report.md) • [Dashboard Guide](docs/dashboard_guide.md) |
+| **SQL & Recon** | Yedoti Premchand | Supplemental SQL Setup, Analysis & Reconciliation PDFs | [Contribution PDF](Yedoti%20Premchand_Contribution%20Report.pdf) • [Business PDF](Reports/ShopSphere_Business_Analysis_Report.pdf) • [Reconciliation PDF](Reports/ShopSphere_SQL_Reconciliation_Report.pdf) |
 
 ---
 
