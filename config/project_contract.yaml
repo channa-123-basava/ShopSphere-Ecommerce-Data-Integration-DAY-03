@@ -1,0 +1,67 @@
+project:
+  name: ShopSphere E-Commerce Data Integration Platform
+  database: ShopSphere_Ecommerce_DB
+  timezone: Asia/Kolkata
+  currency: INR
+  synthetic_dataset_version: 1.0
+paths:
+  raw_data: data/raw
+  reference_data: data/reference
+  processed_data: data/processed
+  quarantine: data/quarantine
+source_files:
+  website_orders: website_orders.csv
+  mobile_orders: mobile_orders.csv
+  customers: customers.csv
+  products: products.csv
+  payments: payments.csv
+  deliveries: deliveries.csv
+  product_crosswalk: product_id_crosswalk.csv
+  customer_crosswalk: customer_identity_crosswalk.csv
+  city_crosswalk: city_standardization.csv
+identifiers:
+  website_order_id_prefix: WEB-
+  mobile_order_id_prefix: MOB-
+  order_id_rule: "WEB-<website_order_id> or MOB-<mobile_order_id>"
+  order_item_id_rule: "<order_id>-01 (each source order has one item row in this starter dataset)"
+  source_system_values: [website, mobile]
+  customer_match_priority: [customer_identity_crosswalk, normalized_mobile_number, normalized_email_for_master_deduplication]
+  mobile_number_normalization: "retain last 10 digits; compare only if exactly 10 digits remain"
+  money_precision: 2
+  payment_amount_tolerance_inr: 0.01
+canonical_statuses:
+  order: [placed, confirmed, processing, shipped, delivered, cancelled, returned, pending]
+  payment: [successful, failed, pending, refunded]
+  delivery: [pending, dispatched, in_transit, delivered, returned, failed]
+status_aliases:
+  order:
+    canceled: cancelled
+    in transit: shipped
+  payment:
+    success: successful
+    "successful ": successful
+  delivery:
+    in transit: in_transit
+normalization:
+  dates: "parse ISO yyyy-mm-dd, dd/mm/yyyy, dd-mm-yyyy, and dd-Mon-yyyy; slash and dash numeric dates are day-first"
+  city: "trim and map through data/reference/city_standardization.csv; preserve unmatched values in a review report"
+  order_amount: "quantity * unit_price; the source brief provides no discount, tax, or shipping fields"
+quality_rules:
+  duplicate_order_key: [source_system, source_order_id]
+  duplicate_payment_key: [payment_id]
+  duplicate_delivery_key: [delivery_id]
+  unknown_customer: "retain source row in quarantine or load Orders.customer_id as NULL and flag it; never invent a match"
+  unknown_product: "retain source row in quarantine or load Order_Items.product_id as NULL and flag it"
+  missing_payment: "order has no payment row"
+  missing_delivery: "order has no delivery row"
+  amount_mismatch: "absolute difference between order amount and sum of successful payment amounts exceeds INR 0.01"
+  incremental_load: "idempotent upsert by source business key; compute row hash to detect changed records; keep batch_id and ingestion timestamp; use source updated_at watermark if a future source provides it"
+thresholds:
+  low_stock_quantity: 5
+database:
+  name: ShopSphere_Ecommerce_DB
+  staging_schema: ShopSphere_Staging
+  engine: mysql:8.0
+  default_host: 127.0.0.1
+  default_host_port: 3308
+  container_port: 3306
