@@ -1,0 +1,11 @@
+product_id,product_name,category,brand,catalog_unit_price_inr,stock_quantity,distinct_orders,total_units_sold,total_sales_inr
+PROD112,Mechanical Keyboard,Electronics,KeyWorks,3999.00,,12,28,111972.00
+PROD105,Ergo Office Chair,Home & Office,ComfortCo,8999.00,7,3,12,107988.00
+PROD101,Nova X Smartphone,Electronics,NovaTech,24999.00,6,2,8,99996.00
+PROD103,Pulse Wireless Headphones,Electronics,Pulse,2999.00,9,13,26,77974.00
+PROD102,WorkPro Laptop,Electronics,WorkPro,58999.00,4,1,1,58999.00
+PROD106,MixMate Blender,Home Appliances,MixMate,2499.00,18,12,23,52479.00
+PROD111,ViewPlus Monitor,Electronics,ViewPlus,12999.00,3,2,4,51996.00
+PROD104,FitTrack Smartwatch,Wearables,FitTrack,4999.00,32,2,6,29994.00
+PROD107,Runner Sports Shoes,Fashion,Stride,3499.00,5,3,6,20994.00
+PROD109,Data Structures Handbook,Books,LearnWell,699.00,60,12,27,18873.00

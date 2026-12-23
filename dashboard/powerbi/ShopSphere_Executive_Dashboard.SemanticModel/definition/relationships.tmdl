@@ -1,0 +1,93 @@
+relationship 30b58bc8-583f-5792-9283-af6caebee4e7
+	fromColumn: FactOrders.order_date_key
+	toColumn: DimDate.date_key
+
+relationship 33d53e21-9064-51ae-859c-c0124d131cc8
+	fromColumn: FactOrderItems.order_date_key
+	toColumn: DimDate.date_key
+
+relationship ed583297-7b11-57bf-a30c-bcacb9d0b91c
+	fromColumn: FactPayments.order_date_key
+	toColumn: DimDate.date_key
+
+relationship b4eea1b0-08aa-5713-911c-9312262899d5
+	isActive: false
+	fromColumn: FactPayments.payment_date_key
+	toColumn: DimDate.date_key
+
+relationship 3d15a260-1737-592b-8371-eb4d3edf1a14
+	fromColumn: FactDeliveries.order_date_key
+	toColumn: DimDate.date_key
+
+relationship 11549004-4344-51dd-a052-3d61fe14efd6
+	isActive: false
+	fromColumn: FactDeliveries.delivery_date_key
+	toColumn: DimDate.date_key
+
+relationship 68b734c0-efde-5c07-9742-1b065bc22432
+	fromColumn: FactReconciliation.order_date_key
+	toColumn: DimDate.date_key
+
+relationship 1d792a42-5af1-5af1-be2d-63512a92694c
+	fromColumn: FactOrders.customer_key
+	toColumn: DimCustomer.customer_key
+
+relationship 399c46d0-1ec5-5823-ab0b-0b9522376382
+	fromColumn: FactOrderItems.customer_key
+	toColumn: DimCustomer.customer_key
+
+relationship 3039c8e0-bcef-5a8b-9358-049db218abab
+	fromColumn: FactPayments.customer_key
+	toColumn: DimCustomer.customer_key
+
+relationship 19dd1fc6-3d29-53eb-b836-cedc305bc60b
+	fromColumn: FactDeliveries.customer_key
+	toColumn: DimCustomer.customer_key
+
+relationship c990834e-4976-5747-972c-cbf69c36c464
+	fromColumn: FactReconciliation.customer_key
+	toColumn: DimCustomer.customer_key
+
+relationship baf63656-3429-5efd-9f68-c90132ae0b9d
+	fromColumn: FactOrderItems.product_key
+	toColumn: DimProduct.product_key
+
+relationship 0ba11bcc-535a-57fd-b052-a6a5da6280f3
+	fromColumn: FactOrders.source_system
+	toColumn: DimSource.source_system
+
+relationship 8b06591b-fcae-51cb-89a8-20dc31aa0e0e
+	fromColumn: FactOrderItems.source_system
+	toColumn: DimSource.source_system
+
+relationship bfda09a1-3cb2-539d-a2e4-d22663610172
+	fromColumn: FactPayments.source_system
+	toColumn: DimSource.source_system
+
+relationship 2e569640-325d-5cd0-a4da-9a3bb59dcf2e
+	fromColumn: FactDeliveries.source_system
+	toColumn: DimSource.source_system
+
+relationship 3b6ff46e-a092-5102-937c-545366f5e25f
+	fromColumn: FactReconciliation.source_system
+	toColumn: DimSource.source_system
+
+relationship 49b7b4d2-19ea-58cf-bb1f-db686eba07ee
+	fromColumn: FactOrders.order_status
+	toColumn: DimOrderStatus.order_status
+
+relationship bc1f9eb1-48af-5199-aa70-47167fbc48d3
+	fromColumn: FactOrderItems.order_status
+	toColumn: DimOrderStatus.order_status
+
+relationship 17496366-e243-54cf-ba8b-a34cd38d5f68
+	fromColumn: FactPayments.order_status
+	toColumn: DimOrderStatus.order_status
+
+relationship 593c9775-c1a3-57b0-9b33-2ab79cdfd095
+	fromColumn: FactDeliveries.order_status
+	toColumn: DimOrderStatus.order_status
+
+relationship 37a94f1d-489b-5ee5-8dd8-64c43cf585c9
+	fromColumn: FactReconciliation.order_status
+	toColumn: DimOrderStatus.order_status

@@ -1,0 +1,5 @@
+expression DbServer = "127.0.0.1:3308" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a9c65311-db91-5725-aa75-1f8f3b441d5d
+
+expression DbName = "ShopSphere_Ecommerce_DB" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c2f13dcf-9511-5380-8507-cf08f5a5a9dc

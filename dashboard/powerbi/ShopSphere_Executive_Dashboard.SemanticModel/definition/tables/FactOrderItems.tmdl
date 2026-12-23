@@ -1,0 +1,108 @@
+table FactOrderItems
+	lineageTag: 36f25f8d-82a3-599d-91cd-7f68198c53a2
+
+	column order_item_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_item_id
+		lineageTag: 76283d98-5082-54c1-b4ec-516c9c20a346
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+		lineageTag: 48bb84ef-1890-5ae0-bf08-ef68a16ce54a
+
+	column order_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: order_date
+		lineageTag: b36fe1e0-a8e4-5af4-b379-0be07c4680c1
+
+	column order_date_key
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: order_date_key
+		lineageTag: 56a8b67f-1f16-5f69-ab63-9e00a62a28ab
+
+	column source_system
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_system
+		lineageTag: dc84e56f-6cf9-54ac-8961-e81d20431e25
+
+	column customer_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_key
+		lineageTag: 0090b8d8-6e02-5a81-95da-c60d1d59362a
+
+	column product_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_id
+		lineageTag: bf2a00cb-5dcd-592f-a064-76a29778c8ed
+
+	column product_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_key
+		lineageTag: 2d3d7a08-6486-50e1-83e0-5346e1d36adc
+
+	column order_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_status
+		lineageTag: 9c9e5394-fe32-54cb-a11c-bfc4b9858389
+
+	column quantity
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quantity
+		lineageTag: 25dbe835-6cf6-5481-87ee-81302f869d4c
+
+	column unit_price
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: unit_price
+		lineageTag: 18e3c1b2-2671-53e4-bea5-bbeb31006748
+
+	column line_amount
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: line_amount
+		lineageTag: d476aa4a-0f29-55f3-9d32-ee678dd3bbd2
+
+	column active_line_amount
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: active_line_amount
+		lineageTag: 4a157212-3ea4-54b1-9659-3d76c79d89fb
+
+	partition FactOrderItems = m
+		mode: import
+		source =
+			let
+			    Source = MySQL.Database(DbServer, DbName, [ReturnSingleDatabase=true]),
+			    ViewData = Source{[Schema=DbName, Item="vw_bi_fact_order_items"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {
+			        {"order_item_id", type text},
+			        {"order_id", type text},
+			        {"order_date", type date},
+			        {"order_date_key", Int64.Type},
+			        {"source_system", type text},
+			        {"customer_key", type text},
+			        {"product_id", type text},
+			        {"product_key", type text},
+			        {"order_status", type text},
+			        {"quantity", Int64.Type},
+			        {"unit_price", Currency.Type},
+			        {"line_amount", Currency.Type},
+			        {"active_line_amount", Currency.Type}
+			    })
+			in
+			    Typed

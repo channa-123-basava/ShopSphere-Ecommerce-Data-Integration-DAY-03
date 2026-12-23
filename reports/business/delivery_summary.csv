@@ -1,0 +1,14 @@
+dimension_source,status_label,record_count
+Deliveries.delivery_status,delivered,65
+Deliveries.delivery_status,dispatched,1
+Deliveries.delivery_status,in_transit,1
+Deliveries.delivery_status,pending,1
+Deliveries.delivery_status,returned,1
+Orders.order_status,cancelled,12
+Orders.order_status,confirmed,10
+Orders.order_status,delivered,11
+Orders.order_status,pending,4
+Orders.order_status,placed,5
+Orders.order_status,processing,10
+Orders.order_status,returned,9
+Orders.order_status,shipped,9

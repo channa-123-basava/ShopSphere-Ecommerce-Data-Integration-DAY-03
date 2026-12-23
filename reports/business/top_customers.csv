@@ -1,0 +1,11 @@
+customer_id,customer_name,city,total_orders,total_units,total_purchase_value_inr,net_paid_revenue_inr
+C015,Aditya Naidu,Visakhapatnam,3,7,108693.00,108693.00
+C007,Rohan Rao,Bengaluru,3,6,72394.00,72394.00
+C020,Kiara Shetty,Unknown,2,4,70996.00,58999.00
+C010,Ira Singh,Hyderabad,4,12,55088.00,50090.00
+C004,Meera Iyer,Mumbai,3,7,42993.00,42993.00
+C011,Arjun Menon,Mysuru,3,6,41794.00,41794.00
+C023,Kunal Saxena,Hyderabad,2,7,38093.00,2097.00
+C017,Dev Mehta,Hyderabad,2,5,34995.00,8997.00
+C009,Vihaan Gupta,Chennai,4,8,26992.00,26992.00
+C005,Kabir Khan,Pune,3,7,26493.00,26493.00

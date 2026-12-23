@@ -1,0 +1,256 @@
+table _Measures
+	lineageTag: 88ea9bd4-f712-5e7b-a246-28aad322b2eb
+
+	measure 'Total Orders' = DISTINCTCOUNT(FactOrders[order_id])
+		formatString: #,##0
+		displayFolder: 01 Orders
+		lineageTag: 02117065-917f-50f0-ad96-642f0a04143a
+
+	measure 'Website Orders' = CALCULATE([Total Orders], DimSource[source_system] = "website")
+		formatString: #,##0
+		displayFolder: 01 Orders
+		lineageTag: 1cccd58c-951b-595d-8f16-51f3d7e1c791
+
+	measure 'Mobile Orders' = CALCULATE([Total Orders], DimSource[source_system] = "mobile")
+		formatString: #,##0
+		displayFolder: 01 Orders
+		lineageTag: 9d98dac9-26ce-5736-ba1d-3e5ac555b661
+
+	measure 'Cancelled Orders' = CALCULATE([Total Orders], DimOrderStatus[order_status] = "cancelled")
+		formatString: #,##0
+		displayFolder: 01 Orders
+		lineageTag: d46dadc1-67b2-5265-a8df-6e4fbe44e578
+
+	measure 'Delivered Orders' = CALCULATE([Total Orders], DimOrderStatus[order_status] = "delivered")
+		formatString: #,##0
+		displayFolder: 01 Orders
+		lineageTag: 9840feca-254e-5eeb-8454-d4d399350b31
+
+	measure 'Returned Orders' = CALCULATE([Total Orders], DimOrderStatus[order_status] = "returned")
+		formatString: #,##0
+		displayFolder: 01 Orders
+		lineageTag: 72953143-28f0-5814-8778-91c147092440
+
+	measure 'Cancellation Rate' = DIVIDE([Cancelled Orders], [Total Orders], 0)
+		formatString: 0.00%
+		displayFolder: 01 Orders
+		lineageTag: 78f64eff-f694-511f-a892-119d9e46761e
+
+	measure 'Order Delivery Rate' = DIVIDE([Delivered Orders], [Total Orders], 0)
+		formatString: 0.00%
+		displayFolder: 01 Orders
+		lineageTag: be84d5f7-84e7-5fbb-a54c-f8cee41fb799
+
+	measure 'Gross Order Value' = SUM(FactOrderItems[line_amount])
+		formatString: "₹"#,##0.00
+		displayFolder: 02 Revenue
+		lineageTag: 0bf48d74-f0ea-505d-a0b3-4633560fb6a6
+
+	measure 'Active Order Value' = SUM(FactOrderItems[active_line_amount])
+		formatString: "₹"#,##0.00
+		displayFolder: 02 Revenue
+		lineageTag: 8fa77f79-0f47-5e0f-9a31-41a7056ed034
+
+	measure 'Total Units Sold' = SUM(FactOrderItems[quantity])
+		formatString: #,##0
+		displayFolder: 02 Revenue
+		lineageTag: 58372190-38ea-5338-9af8-e345df13037e
+
+	measure 'Average Order Value' = DIVIDE([Gross Order Value], [Total Orders], 0)
+		formatString: "₹"#,##0.00
+		displayFolder: 02 Revenue
+		lineageTag: 6a6d9329-d52c-54c0-a7f4-15d569428e2a
+
+	measure 'Revenue by Category' = [Gross Order Value]
+		formatString: "₹"#,##0.00
+		displayFolder: 02 Revenue
+		lineageTag: 3c0e9acc-02e3-57f7-954f-233f35265e1a
+
+	measure 'Category Revenue Share %' = DIVIDE([Revenue by Category], CALCULATE([Gross Order Value], ALLSELECTED(DimProduct)), 0)
+		formatString: 0.00%
+		displayFolder: 02 Revenue
+		lineageTag: 82bbf11b-8ec6-54a5-a9fb-2f108708af61
+
+	measure 'Revenue by Source System' = [Net Paid Revenue]
+		formatString: "₹"#,##0.00
+		displayFolder: 02 Revenue
+		lineageTag: e385b065-9e92-5b47-9123-7adbb5b970d0
+
+	measure 'Successful Payment Amount' = CALCULATE(SUM(FactPayments[payment_amount]), FactPayments[payment_status] = "successful")
+		formatString: "₹"#,##0.00
+		displayFolder: 03 Payments
+		lineageTag: 2aecf269-9702-5388-8951-93101bd22122
+
+	measure 'Order-Linked Successful Payment' = CALCULATE(SUM(FactPayments[payment_amount]), FactPayments[payment_status] = "successful", FactPayments[is_orphan_payment] = 0)
+		formatString: "₹"#,##0.00
+		displayFolder: 03 Payments
+		lineageTag: 1d25bc35-2578-5db0-8335-5ca2436f4985
+
+	measure 'Refunded Payment Amount' = CALCULATE(SUM(FactPayments[payment_amount]), FactPayments[payment_status] = "refunded")
+		formatString: "₹"#,##0.00
+		displayFolder: 03 Payments
+		lineageTag: eccc7f41-b8c9-5f99-827d-33c2c16f9272
+
+	measure 'Net Paid Revenue' = [Order-Linked Successful Payment] - [Refunded Payment Amount]
+		formatString: "₹"#,##0.00
+		displayFolder: 03 Payments
+		lineageTag: bb6ff1fe-62db-5bc4-a7cb-78a286b4ade5
+
+	measure 'Failed Payments' = CALCULATE(COUNTROWS(FactPayments), FactPayments[payment_status] = "failed")
+		formatString: #,##0
+		displayFolder: 03 Payments
+		lineageTag: 18fab995-3940-527f-a340-2cd43ede7531
+
+	measure 'Failed Payment Amount' = COALESCE(CALCULATE(SUM(FactPayments[payment_amount]), FactPayments[payment_status] = "failed"), 0)
+		formatString: "₹"#,##0.00
+		displayFolder: 03 Payments
+		lineageTag: 5a1d9a44-5659-565a-ab7c-90795800dbdb
+
+	measure 'Successful Payment Rate' = DIVIDE(CALCULATE(COUNTROWS(FactPayments), FactPayments[payment_status] = "successful"), COUNTROWS(FactPayments), 0)
+		formatString: 0.00%
+		displayFolder: 03 Payments
+		lineageTag: e0a19aa9-58dd-58fc-9ca6-97d2c91b318c
+
+	measure 'Revenue by Month' =
+		VAR CurrentMonth = MAX(DimDate[month_year])
+		RETURN
+		CALCULATE(
+			[Net Paid Revenue],
+			REMOVEFILTERS(DimDate),
+			DimDate[month_year] = CurrentMonth
+		)
+		formatString: "₹"#,##0.00
+		displayFolder: 04 Time Intelligence
+		lineageTag: 1c23fbbe-c83d-54b4-a11b-7c1455080534
+
+	measure 'Previous Month Net Revenue' = CALCULATE([Net Paid Revenue], DATEADD(DimDate[full_date], -1, MONTH))
+		formatString: "₹"#,##0.00
+		displayFolder: 04 Time Intelligence
+		lineageTag: 9994e2b8-8259-50c3-83ab-3118c6e4d33e
+
+	measure 'MoM Net Revenue Change %' =
+		VAR PrevRev = [Previous Month Net Revenue]
+		RETURN
+		DIVIDE([Net Paid Revenue] - PrevRev, PrevRev, BLANK())
+		formatString: 0.00%
+		displayFolder: 04 Time Intelligence
+		lineageTag: 303e9faa-162c-53ef-b8b5-78100734673e
+
+	measure 'Successful Payments (By Payment Date)' = CALCULATE([Successful Payment Amount], USERELATIONSHIP(FactPayments[payment_date_key], DimDate[date_key]))
+		formatString: "₹"#,##0.00
+		displayFolder: 04 Time Intelligence
+		lineageTag: 5b97355a-0017-5c1b-952a-4899d1428194
+
+	measure 'Unique Customers' = CALCULATE(DISTINCTCOUNT(FactOrders[customer_id]), NOT ISBLANK(FactOrders[customer_id]))
+		formatString: #,##0
+		displayFolder: 05 Customers
+		lineageTag: e89a537b-b053-5f42-a74c-927a86cf4431
+
+	measure 'Repeat Customers' =
+		COUNTROWS(
+			FILTER(
+				VALUES(DimCustomer[customer_key]),
+				DimCustomer[customer_key] <> "UNKNOWN"
+					&& CALCULATE(DISTINCTCOUNT(FactOrders[order_id])) > 1
+			)
+		)
+		formatString: #,##0
+		displayFolder: 05 Customers
+		lineageTag: c6b9359b-55b3-5f68-b26a-56b14ae36708
+
+	measure 'New Customers' =
+		COUNTROWS(
+			FILTER(
+				VALUES(DimCustomer[customer_key]),
+				DimCustomer[customer_key] <> "UNKNOWN"
+					&& CALCULATE(DISTINCTCOUNT(FactOrders[order_id])) = 1
+			)
+		)
+		formatString: #,##0
+		displayFolder: 05 Customers
+		lineageTag: 076df9c5-3112-5c7c-9b97-9f59e36142e2
+
+	measure 'Orders Per Customer' = DIVIDE(CALCULATE([Total Orders], DimCustomer[is_known_customer] = 1), [Unique Customers], 0)
+		formatString: 0.00
+		displayFolder: 05 Customers
+		lineageTag: 71446a5b-aee3-5dd5-a25f-c621e554374b
+
+	measure 'Average Customer Purchase Value' = DIVIDE(CALCULATE([Gross Order Value], DimCustomer[is_known_customer] = 1), [Unique Customers], 0)
+		formatString: "₹"#,##0.00
+		displayFolder: 05 Customers
+		lineageTag: 28bc6a06-cbda-5444-99a2-14099cbc8c14
+
+	measure 'Pending Deliveries' = CALCULATE(COUNTROWS(FactDeliveries), FactDeliveries[delivery_status] IN { "pending", "dispatched", "in_transit" })
+		formatString: #,##0
+		displayFolder: 06 Fulfillment
+		lineageTag: 52cd460c-2c3e-5ce7-b1e2-29e943e7b186
+
+	measure 'Delivery Completion Rate' = DIVIDE(CALCULATE(COUNTROWS(FactDeliveries), FactDeliveries[delivery_status] = "delivered"), COUNTROWS(FactDeliveries), 0)
+		formatString: 0.00%
+		displayFolder: 06 Fulfillment
+		lineageTag: 77cf28c2-97c7-5fc2-b200-ced0a469fffa
+
+	measure 'Deliveries Completed (By Delivery Date)' = CALCULATE(COUNTROWS(FactDeliveries), FactDeliveries[delivery_status] = "delivered", USERELATIONSHIP(FactDeliveries[delivery_date_key], DimDate[date_key]))
+		formatString: #,##0
+		displayFolder: 06 Fulfillment
+		lineageTag: e7c12b7a-a7d9-541e-b2a2-58fafc16b3cb
+
+	measure 'Reconciliation Issue Count' = COUNTROWS(FactReconciliation)
+		formatString: #,##0
+		displayFolder: 07 Reconciliation
+		lineageTag: 5f8232b5-29ee-5b9e-b3fd-4cdf9745bd16
+
+	measure 'Distinct Affected Orders' = CALCULATE(DISTINCTCOUNT(FactReconciliation[order_id]), NOT ISBLANK(FactReconciliation[order_id]))
+		formatString: #,##0
+		displayFolder: 07 Reconciliation
+		lineageTag: d5054ad4-c898-5e5b-bdd9-b96eda5d4dc2
+
+	measure 'Missing Payment Orders' = CALCULATE(COUNTROWS(FactReconciliation), FactReconciliation[issue_type] = "ORDER_WITHOUT_PAYMENT")
+		formatString: #,##0
+		displayFolder: 07 Reconciliation
+		lineageTag: ed32974f-d1a6-5c4a-b387-593582b9ae23
+
+	measure 'Orphan Payments Count' = CALCULATE(COUNTROWS(FactReconciliation), FactReconciliation[issue_type] = "PAYMENT_WITHOUT_ORDER")
+		formatString: #,##0
+		displayFolder: 07 Reconciliation
+		lineageTag: 6ad83643-a702-568b-b427-dbdea7ff808f
+
+	measure 'Payment Mismatch Count' = CALCULATE(COUNTROWS(FactReconciliation), FactReconciliation[issue_type] = "PAYMENT_AMOUNT_MISMATCH")
+		formatString: #,##0
+		displayFolder: 07 Reconciliation
+		lineageTag: 84886c96-d8b9-5dee-809f-737573963231
+
+	measure 'Cancelled Paid Orders' = CALCULATE(COUNTROWS(FactReconciliation), FactReconciliation[issue_type] = "CANCELLED_WITH_SUCCESSFUL_PAYMENT")
+		formatString: #,##0
+		displayFolder: 07 Reconciliation
+		lineageTag: 5333f808-3d0c-5019-a666-e8e75f4dc7d9
+
+	measure 'Paid Without Delivery' = CALCULATE(COUNTROWS(FactReconciliation), FactReconciliation[issue_type] = "PAID_WITHOUT_DELIVERY")
+		formatString: #,##0
+		displayFolder: 07 Reconciliation
+		lineageTag: 957722f6-d02a-5bc4-8bba-9a7cadc16315
+
+	measure 'Cancelled Delivered Count' = CALCULATE(COUNTROWS(FactReconciliation), FactReconciliation[issue_type] = "CANCELLED_ORDER_MARKED_DELIVERED")
+		formatString: #,##0
+		displayFolder: 07 Reconciliation
+		lineageTag: c94811a5-60dc-51f4-bac9-ecdd770c8194
+
+	measure 'Total Payment Difference (Abs INR)' = SUM(FactReconciliation[abs_difference_amount])
+		formatString: "₹"#,##0.00
+		displayFolder: 07 Reconciliation
+		lineageTag: 7ad785ca-07f7-5208-8a6c-d9697a4a5353
+
+	column _Dummy
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: _Dummy
+		lineageTag: 8b8fab3e-e54d-5d67-bd18-8e5498bf3492
+
+	partition _Measures = m
+		mode: import
+		source =
+			let
+			    Source = #table({"_Dummy"}, {{1}})
+			in
+			    Source

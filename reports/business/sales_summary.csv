@@ -1,0 +1,2 @@
+scope,total_orders,website_orders,mobile_orders,unique_known_customers,gross_order_value_inr,active_order_value_inr,order_linked_successful_paid_inr,refunded_amount_inr,net_paid_revenue_inr,average_order_value_inr
+ALL,70,40,30,25,706851.00,513192.00,722262.00,2499.00,719763.00,10097.87

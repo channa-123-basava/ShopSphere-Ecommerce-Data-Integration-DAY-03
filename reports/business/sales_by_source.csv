@@ -1,0 +1,3 @@
+source_system,total_orders,delivered_orders,cancelled_orders,returned_orders,total_units,gross_order_value_inr,active_order_value_inr,successful_paid_inr,refunded_inr,net_paid_revenue_inr,average_order_value_inr
+mobile,30,4,4,4,75,506129.00,381245.00,539035.00,2499.00,536536.00,16870.97
+website,40,7,8,5,80,200722.00,131947.00,183227.00,0.00,183227.00,5018.05

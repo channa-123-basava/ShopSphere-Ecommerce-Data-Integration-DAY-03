@@ -1,4 +1,4 @@
-"""End-to-end tests for run_pipeline.py full execution and idempotency."""
+"""End-to-end tests for run_pipeline.py full 21-step execution and idempotency."""
 
 from __future__ import annotations
 
@@ -19,6 +19,10 @@ def test_full_pipeline_execution_and_idempotency():
         "Payments": 69,
         "Deliveries": 69,
     }
+    assert first["reconciliation"]["summary"]["total_issue_instances"] == 30
+    assert first["reconciliation"]["summary"]["distinct_affected_orders"] == 17
+    assert first["bi_validation"]["view_counts"]["FactOrders"] == 70
+    assert first["bi_validation"]["view_counts"]["FactReconciliation"] == 30
 
     second = run_pipeline(ROOT)
     for item in second["db_load"]:

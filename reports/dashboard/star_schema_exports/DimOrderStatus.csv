@@ -1,0 +1,10 @@
+order_status,status_label,status_group,sort_order
+placed,Placed,Active Pipeline,1
+pending,Pending,Active Pipeline,2
+confirmed,Confirmed,Active Pipeline,3
+processing,Processing,Active Pipeline,4
+shipped,Shipped,Fulfillment,5
+delivered,Delivered,Completed,6
+returned,Returned,Exception / Reverse,7
+cancelled,Cancelled,Cancelled,8
+NO_ORDER_RECORD,No Order Record,Orphan Exception,9

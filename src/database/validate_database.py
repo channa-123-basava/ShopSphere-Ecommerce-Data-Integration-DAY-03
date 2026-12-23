@@ -63,8 +63,8 @@ def validate_database(root: Path = DEFAULT_ROOT) -> dict:
 
     try:
         with conn.cursor() as cur:
-            # 1. Exactly the 6 core tables exist
-            cur.execute("SHOW TABLES")
+            # 1. Exactly the 6 core base tables exist (BI reporting views are excluded)
+            cur.execute("SHOW FULL TABLES WHERE Table_type = 'BASE TABLE'")
             tables = {next(iter(r.values())) for r in cur.fetchall()}
             record(
                 "core_six_tables_exist",

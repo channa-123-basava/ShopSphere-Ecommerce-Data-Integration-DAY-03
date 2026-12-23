@@ -1,0 +1,2 @@
+issue_id,order_id,source_system,issue_type,severity,order_status,payment_status,delivery_status,expected_amount,actual_payment_amount,difference_amount,detection_timestamp,recommended_action,payment_id,delivery_id,order_reference_raw,customer_id,order_date
+REC-003,,website,PAYMENT_WITHOUT_ORDER,CRITICAL,NO_ORDER_RECORD,successful,UNKNOWN,,1299.00,-1299.00,2026-12-23 12:00:00,Investigate orphan payment reference and link valid order or initiate refund,PAY9999,,WEB9999,,2026-04-15

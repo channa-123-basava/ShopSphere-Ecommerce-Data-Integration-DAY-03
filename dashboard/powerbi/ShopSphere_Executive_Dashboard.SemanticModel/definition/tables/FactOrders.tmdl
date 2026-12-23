@@ -1,0 +1,182 @@
+table FactOrders
+	lineageTag: 8d6cc497-3582-5443-9f0f-cbdfea1a8d0c
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+		lineageTag: 07f5a8cc-62ca-5ff6-ad89-3ebc0a4139b7
+
+	column source_order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_order_id
+		lineageTag: e36a487d-2694-5697-a4b8-8a468640db00
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+		lineageTag: a4a6aeb4-1b7f-5b3c-bdcd-d3d232722c51
+
+	column customer_key
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_key
+		lineageTag: d04aa48f-5955-5143-ae05-7c91713f62ba
+
+	column source_system
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_system
+		lineageTag: 75270a8b-94d4-517f-ae89-971bcc09c43a
+
+	column order_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		summarizeBy: none
+		sourceColumn: order_date
+		lineageTag: af9844a0-760f-579b-9c74-7f5d7edcbe21
+
+	column order_date_key
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: order_date_key
+		lineageTag: 11b883ac-eb6c-507f-af32-a5269bd3ca81
+
+	column order_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_status
+		lineageTag: 361d154f-fa7d-5074-b611-ec62d42258ed
+
+	column order_total_amount_inr
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: order_total_amount_inr
+		lineageTag: 02e4591e-e2db-546e-891e-59aab5e62ad8
+
+	column gross_order_value_inr
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: gross_order_value_inr
+		lineageTag: 22264d1b-ea42-5342-95de-a9ad4e88fb85
+
+	column active_order_value_inr
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: active_order_value_inr
+		lineageTag: bfab0a8e-2b2c-58bd-aa10-c95203dbc105
+
+	column total_units
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: total_units
+		lineageTag: b0131577-1a41-551d-98bc-f5b849768432
+
+	column successful_paid_inr
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: successful_paid_inr
+		lineageTag: c661db32-12d5-578e-b46a-8a7ad92cb2c7
+
+	column refunded_inr
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: refunded_inr
+		lineageTag: b1c68598-ec88-5240-8a2a-79a854af80e9
+
+	column net_paid_revenue_inr
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: net_paid_revenue_inr
+		lineageTag: 82267bfe-2183-5221-b209-a1a5873b0517
+
+	column pending_payment_inr
+		dataType: decimal
+		formatString: "₹"#,##0.00
+		summarizeBy: none
+		sourceColumn: pending_payment_inr
+		lineageTag: 9cbc31d8-67f7-5bd0-9758-372db16af382
+
+	column failed_txn_count
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: failed_txn_count
+		lineageTag: 72c1beec-583a-548e-96b4-6bfda3c24121
+
+	column payment_txn_count
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: payment_txn_count
+		lineageTag: d4a073a6-eb0c-5265-889e-dc63915c4cfa
+
+	column payment_statuses
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_statuses
+		lineageTag: 59e4890b-4191-5a2a-a296-38b1496dfa0a
+
+	column delivery_txn_count
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: delivery_txn_count
+		lineageTag: e058a1ec-0a55-5bb7-9f15-4d000758c9d0
+
+	column delivery_statuses
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_statuses
+		lineageTag: 70c1bd8c-d6ac-53e5-beeb-58d63c129a2d
+
+	column has_payment_record
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: has_payment_record
+		lineageTag: 91280725-7d0b-500a-b613-f88c69795f45
+
+	column has_delivery_record
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: has_delivery_record
+		lineageTag: c8e8d209-c3a3-54e2-8209-aae6daf412b0
+
+	partition FactOrders = m
+		mode: import
+		source =
+			let
+			    Source = MySQL.Database(DbServer, DbName, [ReturnSingleDatabase=true]),
+			    ViewData = Source{[Schema=DbName, Item="vw_bi_fact_orders"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {
+			        {"order_id", type text},
+			        {"source_order_id", type text},
+			        {"customer_id", type text},
+			        {"customer_key", type text},
+			        {"source_system", type text},
+			        {"order_date", type date},
+			        {"order_date_key", Int64.Type},
+			        {"order_status", type text},
+			        {"order_total_amount_inr", Currency.Type},
+			        {"gross_order_value_inr", Currency.Type},
+			        {"active_order_value_inr", Currency.Type},
+			        {"total_units", Int64.Type},
+			        {"successful_paid_inr", Currency.Type},
+			        {"refunded_inr", Currency.Type},
+			        {"net_paid_revenue_inr", Currency.Type},
+			        {"pending_payment_inr", Currency.Type},
+			        {"failed_txn_count", Int64.Type},
+			        {"payment_txn_count", Int64.Type},
+			        {"payment_statuses", type text},
+			        {"delivery_txn_count", Int64.Type},
+			        {"delivery_statuses", type text},
+			        {"has_payment_record", Int64.Type},
+			        {"has_delivery_record", Int64.Type}
+			    })
+			in
+			    Typed

@@ -1,0 +1,9 @@
+category,distinct_orders,total_units_sold,gross_sales_inr,active_sales_inr
+Electronics,30,67,400937.00,335956.00
+Home & Office,3,12,107988.00,71992.00
+Unmapped Product,2,2,62998.00,0.00
+Home Appliances,12,23,52479.00,34986.00
+Wearables,2,6,29994.00,29994.00
+Fashion,6,15,28185.00,18790.00
+Books,12,27,18873.00,16077.00
+Accessories,3,3,5397.00,5397.00

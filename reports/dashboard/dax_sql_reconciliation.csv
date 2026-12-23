@@ -1,0 +1,24 @@
+measure_name,core_sql_value,bi_star_schema_value,status
+Total Orders,70,70,PASS
+Website Orders,40,40,PASS
+Mobile Orders,30,30,PASS
+Gross Order Value,706851.00,706851.00,PASS
+Active Order Value,513192.00,513192.00,PASS
+Successful Payment Amount,723561.00,723561.00,PASS
+Net Paid Revenue,719763.00,719763.00,PASS
+Average Order Value,10097.87,10097.87,PASS
+Unique Customers,25,25,PASS
+Repeat Customers,24,24,PASS
+Cancelled Orders,12,12,PASS
+Delivered Orders,11,11,PASS
+Returned Orders,9,9,PASS
+Failed Payments,2,2,PASS
+Pending Deliveries,3,3,PASS
+Reconciliation Issue Count,30,30,PASS
+Distinct Affected Orders,17,17,PASS
+Missing Payment Orders,2,2,PASS
+Payment Mismatch Count,2,2,PASS
+Paid Without Delivery,1,1,PASS
+Cancellation Rate (%),17.14,17.14,PASS
+Delivery Completion Rate (%),94.20,94.20,PASS
+Successful Payment Rate (%),94.20,94.20,PASS

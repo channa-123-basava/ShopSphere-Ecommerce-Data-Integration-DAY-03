@@ -1,0 +1,3 @@
+order_id,source_system,order_date,order_status,expected_order_amount_inr,successful_payment_amount_inr,difference_inr,payment_methods,delivery_statuses
+WEB-WEB1008,website,2026-01-21,confirmed,11997.00,11497.00,500.00,Wallet,delivered
+MOB-MOB2008,mobile,2026-01-29,confirmed,2499.00,2299.00,200.00,Card,delivered
